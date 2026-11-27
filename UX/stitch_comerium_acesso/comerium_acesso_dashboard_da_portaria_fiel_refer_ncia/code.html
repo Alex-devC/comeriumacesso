@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>COMERIUM ACESSO - Controle de Acesso</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            winTitle: '#003a70',
+            winTitleDark: '#0f172a',
+            ribbonBg: '#095797',
+            appBg: '#eef2f6',
+            appBgDark: '#0b1320',
+            borderWin: '#c5d2e0'
+          },
+          fontFamily: {
+            segoe: ['"Segoe UI"', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Base Layout Styles -->
+<style data-purpose="base-typography">
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Estilo para barra de rolagem Windows clássica */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+<!-- END: Base Layout Styles -->
+<!-- BEGIN: Mercosul Plate Styling -->
+<style data-purpose="license-plate">
+    .mercosul-plate {
+      border: 3px solid #111827;
+      border-radius: 6px;
+      background: #ffffff;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+      width: 190px;
+      display: inline-block;
+      overflow: hidden;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .mercosul-header {
+      background: #003399;
+      color: #ffffff;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .mercosul-code {
+      font-size: 26px;
+      font-weight: 900;
+      color: #000000;
+      text-align: center;
+      line-height: 1.25;
+      letter-spacing: 2px;
+    }
+  </style>
+<!-- END: Mercosul Plate Styling -->
+</head>
+<body class="bg-appBg dark:bg-appBgDark text-slate-800 dark:text-slate-100 h-screen flex flex-col overflow-hidden text-xs">
+<!-- BEGIN: WindowsTitleBar -->
+<header class="h-9 bg-winTitle dark:bg-winTitleDark text-white flex items-center justify-between px-2.5 select-none shrink-0 border-b border-blue-900 shadow-sm" data-purpose="windows-title-bar">
+<!-- Logotipo e Nome do Sistema -->
+<div class="flex items-center gap-2">
+<img alt="Comerium Acesso Logo" class="h-6 w-6 object-contain bg-white rounded-sm p-0.5 shadow-inner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbPaFTLHHCYIeLYniK7NrRQksvf0OpgONgOOE0EClt90mQ-t4ZsD0fjY18NWoulgIV6m7sIctj5CxbddiTZqRPRv_RX7oNUohao7G7K9UVJyrtym3sUKcwD5rT03bNS_PJCDObb9sT4D8D6viP1OLrPVQ6YdLi1J_JhxV4D8ojxlflpi-O4Ben9WLQhqKuOmRySxCGmSz1qLZDCQmIYWrtnmgY1znmTMekb_I2JWaALuAStfBTo7bp"/>
+<span class="font-semibold text-xs tracking-wide">COMERIUM ACESSO - Controle de Acesso</span>
+</div>
+<!-- Controles de Janela Padrão Desktop Windows -->
+<div class="flex items-center -mr-2.5 h-full">
+<button class="w-11 h-full flex items-center justify-center hover:bg-white/10 transition-colors text-slate-200" title="Minimizar">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 16 16">
+<path d="M2 9h12v1.5H2z"></path>
+</svg>
+</button>
+<button class="w-11 h-full flex items-center justify-center hover:bg-white/10 transition-colors text-slate-200" title="Maximizar / Restaurar">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 16 16">
+<rect height="11" width="11" x="2.5" y="2.5"></rect>
+</svg>
+</button>
+<button class="w-11 h-full flex items-center justify-center hover:bg-red-600 transition-colors text-slate-200 hover:text-white" title="Fechar">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 16 16">
+<path d="M3.7 3 8 7.3 12.3 3l.7.7L8.7 8l4.3 4.3-.7.7L8 8.7 3.7 13l-.7-.7L7.3 8 3 3.7z"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- END: WindowsTitleBar -->
+<!-- BEGIN: RibbonHeader -->
+<nav class="bg-ribbonBg dark:bg-slate-900 text-white shrink-0 border-b border-blue-900 shadow-sm" data-purpose="ribbon-navigation">
+<!-- Abas Superiores Ribbon -->
+<div class="flex items-center px-2 pt-1 gap-1 text-xs">
+<!-- Botão Menu Principal Estilo Office -->
+<button class="flex items-center gap-1.5 bg-[#004b87] hover:bg-[#003d6d] px-3.5 py-1.5 rounded-t font-semibold text-white transition-all shadow-sm">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 20 20">
+<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+</svg>
+<span>Menu Principal</span>
+</button>
+<!-- Aba Início Ativa -->
+<button class="px-5 py-1.5 font-bold rounded-t bg-slate-50 dark:bg-slate-800 text-blue-900 dark:text-blue-300 shadow-inner">
+        Início
+      </button>
+<!-- Demais Abas Ribbon -->
+<button class="px-4 py-1.5 font-medium hover:bg-white/10 rounded-t text-slate-100 transition-colors">
+        Cadastros
+      </button>
+<button class="px-4 py-1.5 font-medium hover:bg-white/10 rounded-t text-slate-100 transition-colors">
+        Funções
+      </button>
+<button class="px-4 py-1.5 font-medium hover:bg-white/10 rounded-t text-slate-100 transition-colors">
+        Relatórios
+      </button>
+<button class="px-4 py-1.5 font-medium hover:bg-white/10 rounded-t text-slate-100 transition-colors">
+        Configurações
+      </button>
+</div>
+<!-- Barra de Ferramentas / Comandos da Aba Início -->
+<div class="bg-slate-50 dark:bg-slate-800 border-t border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-1 flex items-stretch gap-3 overflow-x-auto shadow-sm">
+<!-- Grupo 1: Painel -->
+<div class="flex flex-col items-center justify-between border-r border-slate-300 dark:border-slate-700 pr-3">
+<div class="flex items-center gap-1.5 h-full">
+<!-- Botão Dashboard Selecionado -->
+<button class="flex flex-col items-center justify-center p-1.5 w-18 h-[68px] rounded border border-blue-400 bg-blue-100/70 dark:bg-blue-900/40 text-blue-900 dark:text-blue-200 hover:bg-blue-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M4 19h4V10H4v9zm6 0h4V5h-4v14zm6 0h4v-7h-4v7z"></path>
+</svg>
+</div>
+<span class="text-[11px] font-semibold">Dashboard</span>
+</button>
+<!-- Botão Movimentações -->
+<button class="flex flex-col items-center justify-center p-1.5 w-20 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-9H7v2h7V10zm3 4H7v2h10v-2z"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium leading-tight text-center">Movimentações</span>
+</button>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mt-1">Painel</span>
+</div>
+<!-- Grupo 2: Operações da Portaria -->
+<div class="flex flex-col items-center justify-between border-r border-slate-300 dark:border-slate-700 pr-3">
+<div class="flex items-center gap-1 h-full">
+<!-- Entregas -->
+<button class="flex flex-col items-center justify-center p-1.5 w-16 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-amber-600 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 7.5l-8-4.5-8 4.5v9l8 4.5 8-4.5v-9zm-8-2.6 5.8 3.3-2.6 1.4-5.8-3.3 2.6-1.4zm-6.2 4.4 5.2 2.9v6.3l-5.2-2.9V9.3zm8 9.2v-6.3l5.2-2.9v6.3l-5.2 2.9z"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium">Entregas</span>
+</button>
+<!-- Visitas -->
+<button class="flex flex-col items-center justify-center p-1.5 w-16 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-blue-600 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium">Visitas</span>
+</button>
+<!-- Prestadores -->
+<button class="flex flex-col items-center justify-center p-1.5 w-18 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-yellow-500 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C7.58 2 4 5.58 4 10v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4c0-4.42-3.58-8-8-8zm-6 9c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm12 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM2 19h20v2H2z"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium">Prestadores</span>
+</button>
+<!-- Ocorrências -->
+<button class="flex flex-col items-center justify-center p-1.5 w-18 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-red-600 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium">Ocorrências</span>
+</button>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mt-1">Operações da Portaria</span>
+</div>
+<!-- Grupo 3: Comunicação e Apoio -->
+<div class="flex flex-col items-center justify-between border-r border-slate-300 dark:border-slate-700 pr-3">
+<div class="flex items-center gap-1 h-full">
+<!-- Mensagem ao Morador -->
+<button class="flex flex-col items-center justify-center p-1.5 w-20 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-sky-600 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"></path>
+</svg>
+</div>
+<span class="text-[10.5px] font-medium leading-tight text-center">Mensagem ao Morador</span>
+</button>
+<!-- Localizar Unidade -->
+<button class="flex flex-col items-center justify-center p-1.5 w-18 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-emerald-600 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"></path>
+</svg>
+</div>
+<span class="text-[10.5px] font-medium leading-tight text-center">Localizar Unidade</span>
+</button>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mt-1">Comunicação e Apoio</span>
+</div>
+<!-- Grupo 4: Monitoramento -->
+<div class="flex flex-col items-center justify-between border-r border-slate-300 dark:border-slate-700 pr-3">
+<div class="flex items-center gap-1 h-full">
+<!-- Câmera Cancela -->
+<button class="flex flex-col items-center justify-center p-1.5 w-18 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+<div class="w-8 h-8 flex items-center justify-center text-teal-600 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"></path>
+</svg>
+</div>
+<span class="text-[10.5px] font-medium leading-tight text-center">Câmera Cancela</span>
+</button>
+<!-- Atualizar (F5) -->
+<button class="flex flex-col items-center justify-center p-1.5 w-18 h-[68px] rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" onclick="location.reload()">
+<div class="w-8 h-8 flex items-center justify-center text-green-600 mb-0.5">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path>
+</svg>
+</div>
+<span class="text-[10.5px] font-medium leading-tight text-center">Atualizar (F5)</span>
+</button>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mt-1">Monitoramento</span>
+</div>
+<!-- Atalhos Rápidos da Direita -->
+<div class="flex items-center ml-auto pl-2 gap-4 text-slate-700 dark:text-slate-300">
+<div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+<button class="flex items-center gap-1.5 hover:text-blue-600 font-medium">
+<span class="text-blue-500 font-bold">?</span> Ajuda (F1)
+          </button>
+<button class="flex items-center gap-1.5 hover:text-blue-600 font-medium">
+<span class="text-emerald-500 font-bold">+</span> Novo (F2)
+          </button>
+<button class="flex items-center gap-1.5 hover:text-blue-600 font-medium">
+<svg class="w-3 h-3 text-slate-500" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" fill-rule="evenodd"></path></svg>
+            Pesquisar (F3)
+          </button>
+<button class="flex items-center gap-1.5 hover:text-blue-600 font-medium">
+<svg class="w-3 h-3 text-blue-600" fill="currentColor" viewbox="0 0 20 20"><path d="M17 3H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V7l-4-4zm-5 14H8v-4h4v4zm3-8H5V5h10v4z"></path></svg>
+            Salvar (F4)
+          </button>
+</div>
+</div>
+</div>
+</nav>
+<!-- END: RibbonHeader -->
+<!-- BEGIN: ContextInformationBar -->
+<div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 py-1.5 flex flex-wrap items-center justify-between text-[11.5px] text-slate-700 dark:text-slate-300 shadow-sm shrink-0" data-purpose="environment-statusbar">
+<div class="flex items-center gap-4 flex-wrap">
+<!-- Condomínio -->
+<div class="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100 border-r border-slate-300 dark:border-slate-700 pr-3.5">
+<svg class="w-4 h-4 text-blue-700" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4zm3 1h2v2H7V5zm4 0h2v2h-2V5zm-4 4h2v2H7V9zm4 0h2v2h-2V9zm-4 4h2v2H7v-2zm4 0h2v2h-2v-2z" fill-rule="evenodd"></path>
+</svg>
+<span>Condomínio Residencial Jardim das Palmeiras</span>
+</div>
+<!-- Usuário -->
+<div class="flex items-center gap-1.5 border-r border-slate-300 dark:border-slate-700 pr-3.5">
+<svg class="w-3.5 h-3.5 text-slate-500" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path>
+</svg>
+<span><strong>Usuário:</strong> Alex Fabiano Longo</span>
+</div>
+<!-- Perfil -->
+<div class="flex items-center gap-1.5 border-r border-slate-300 dark:border-slate-700 pr-3.5">
+<svg class="w-3.5 h-3.5 text-slate-500" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" fill-rule="evenodd"></path>
+</svg>
+<span><strong>Perfil:</strong> Porteiro</span>
+</div>
+<!-- Data e Hora -->
+<div class="flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-blue-600" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" fill-rule="evenodd"></path>
+</svg>
+<span>26/11/2026 (Qui) 14:32</span>
+</div>
+</div>
+<!-- Status Conexões e Dark Mode -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 font-medium">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm animate-pulse"></span>
+<span>Servidor: Online</span>
+</div>
+<div class="flex items-center gap-1.5 font-medium">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm animate-pulse"></span>
+<span>Agente: Online</span>
+</div>
+<!-- Alternador Tema Claro/Escuro -->
+<button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-600 dark:text-slate-300 ml-2" id="themeToggleBtn" title="Alternar Modo Claro / Escuro">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- END: ContextInformationBar -->
+<!-- BEGIN: MainContentGrid -->
+<main class="flex-1 flex overflow-hidden p-2.5 gap-2.5">
+<!-- BEGIN: LeftSidebarRecentMovements -->
+<aside class="w-80 shrink-0 bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col transition-all duration-300" data-purpose="recent-movements-sidebar" id="sidebarMovements">
+<!-- Cabeçalho Barra Lateral -->
+<div class="h-9 bg-[#0b5493] dark:bg-blue-950 text-white flex items-center justify-between px-3 rounded-t-lg">
+<h2 class="font-bold text-xs tracking-wide">Movimentações Recentes</h2>
+<button class="text-white/80 hover:text-white p-0.5 hover:bg-white/10 rounded transition" id="collapseSidebarBtn" title="Recolher painel">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M11 19l-7-7 7-7m8 14l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+</div>
+<!-- Lista Rolável de Movimentações -->
+<div class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60 p-1.5 space-y-1">
+<!-- Item 1: Alex Fabiano Longo -->
+<article class="p-2 rounded hover:bg-slate-50 dark:hover:bg-slate-800/70 transition flex items-center gap-2.5 bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40">
+<img alt="Alex Fabiano Longo" class="w-11 h-11 rounded object-cover border border-slate-300 shadow-xs shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuor_3XCbIsCyMcHOVkNa4MD2gPOSPufzdC9qPdh8U2MhHY8WL8QXqXmCHnde05Wd458N05KDWwuplOyqYqEBhtXtugHd3JIkUlS9NBXfDFO9zh9R1qpMl6ilkNY1CIebnCIoNaeqKWqtkG4stZMb2d40vaij5Dp66h-G0JbJR7Ao7bU8zwCQanzqqVIIcUWDtm4lWarXWaUH0usu4773CeaimivLZQiHaBXJyDow"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-xs truncate">Alex Fabiano Longo</h3>
+<span class="text-[11px] font-semibold text-slate-500">14:32</span>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Portão Social</p>
+<div class="flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 text-[11px]">
+<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+<span>Entrada - Permitido</span>
+</div>
+</div>
+</article>
+<!-- Item 2: João da Silva -->
+<article class="p-2 rounded hover:bg-slate-50 dark:hover:bg-slate-800/70 transition flex items-center gap-2.5">
+<img alt="João da Silva" class="w-11 h-11 rounded object-cover border border-slate-300 shadow-xs shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBZCYUjaRLAY8dKEZtWQ5SHiuwbwKP9iCxu4yU3Q9-cLnF1VcXWWztFo2E5b5UTuKy7q1ST-prw09ZGPfY9s8NjhRIZ8_GYUHpCxaPg1MX9MGdxdJj6cXAtnd-JZFo9WDEgDVoDAQt5x2hdJ8uNg3Kgpbji9p7GAgAid1eufKI5kc5hp6cnKzbzksdzBWfKKhkvpwa3nxit8MybRcfNAS8ufnGDiKXtc4FNa5zJMA"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-xs truncate">João da Silva</h3>
+<span class="text-[11px] font-semibold text-slate-500">14:29</span>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Portão de Serviço</p>
+<div class="flex items-center gap-1 font-bold text-red-600 dark:text-red-400 text-[11px]">
+<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+<span>Saída - Registrada</span>
+</div>
+</div>
+</article>
+<!-- Item 3: Maria Oliveira -->
+<article class="p-2 rounded hover:bg-slate-50 dark:hover:bg-slate-800/70 transition flex items-center gap-2.5">
+<img alt="Maria Oliveira" class="w-11 h-11 rounded object-cover border border-slate-300 shadow-xs shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCxOLjhF4oSmFmeW0cCyENHM2rNijD9ydqvfFkGMQNh-OyuBI2cZtHSQq6PCPsO4ddwjQsfVe6eGZQibFEwYMQHVvzLgqA4cP_-zOjYn3NTGI4O0XbgZIdbrOLkID72Ubk_Q76-H3uSt7zztC2X8t1Re8SHioOP338BnDoqSPVEbQJRygICAd0rZVw9TYB4ZhLuNILKEr2BJoXczdbCficVbwl-LSkiq3SUQLn97M"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-xs truncate">Maria Oliveira</h3>
+<span class="text-[11px] font-semibold text-slate-500">14:25</span>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Portão Principal</p>
+<div class="flex items-center gap-1 font-bold text-rose-600 dark:text-rose-400 text-[11px]">
+<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" fill-rule="evenodd"></path></svg>
+<span>Entrada - Negada</span>
+</div>
+</div>
+</article>
+<!-- Item 4: Carlos Mendes -->
+<article class="p-2 rounded hover:bg-slate-50 dark:hover:bg-slate-800/70 transition flex items-center gap-2.5">
+<img alt="Carlos Mendes" class="w-11 h-11 rounded object-cover border border-slate-300 shadow-xs shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxJwvS4EH508VwRifZceQ8KJlnjC61RQtylonzeVN1XGfdP6ev5B7zpeU9dYquAjqVxYV6LIpKHORp9QrRSFz-xxn6jMbxDRANx0p4ALz6WA4GKaggeLl7P79KpFfENzeD9GnfD-iJfGO2jejfnVqu_M9500E9kmh3rf3xCS2O1yRwv5yZ5LDGiv82PcpXxKo-9q23W_UovoHiQ746FRPAkfcq77jQ0fKP7nlQbZ0"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-xs truncate">Carlos Mendes</h3>
+<span class="text-[11px] font-semibold text-slate-500">14:18</span>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Portão de Serviço</p>
+<div class="flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 text-[11px]">
+<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+<span>Entrada - Permitido</span>
+</div>
+</div>
+</article>
+<!-- Item 5: Patrícia Souza -->
+<article class="p-2 rounded hover:bg-slate-50 dark:hover:bg-slate-800/70 transition flex items-center gap-2.5">
+<img alt="Patrícia Souza" class="w-11 h-11 rounded object-cover border border-slate-300 shadow-xs shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe2kby1JKg4fpmGvMkGKQkdoySZ4ecgyIKkhw-gWqnwkxl-mg0ri_X8MRFZLI7H9ed8kw9agzDMN79LQgUky2HI6FGIiA3pSTzMpr2olBKvXAIvfD9HnPefLjxjBSf9c2xlFwfjwRXh4GPcnWJIbBfGIoM_OeO8jeCkxFAFXj4PNiYCc22n1uHfjNofU3lewM700hMNNQ3g5oogCMEkCHMnBqm9WbIV41l2v2wdGo"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-xs truncate">Patrícia Souza</h3>
+<span class="text-[11px] font-semibold text-slate-500">14:12</span>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Portão Social</p>
+<div class="flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 text-[11px]">
+<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+<span>Entrada - Permitido</span>
+</div>
+</div>
+</article>
+</div>
+</aside>
+<!-- END: LeftSidebarRecentMovements -->
+<!-- BEGIN: CentralDashboardArea -->
+<section class="flex-1 flex flex-col gap-2.5 overflow-y-auto" data-purpose="central-dashboard">
+<!-- Linha 1: 4 KPIs de Indicadores Operacionais -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 shrink-0">
+<!-- KPI 1: Visitantes dentro -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center gap-3.5 shadow-sm">
+<div class="w-14 h-14 rounded-lg bg-[#0e599b] text-white flex items-center justify-center shrink-0 shadow-sm">
+<svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24">
+<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"></path>
+</svg>
+</div>
+<div>
+<div class="text-3xl font-black text-slate-800 dark:text-white leading-none">18</div>
+<div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Visitantes dentro</div>
+</div>
+</div>
+<!-- KPI 2: Entregas aguardando -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center gap-3.5 shadow-sm">
+<div class="w-14 h-14 rounded-lg bg-[#309723] text-white flex items-center justify-center shrink-0 shadow-sm">
+<svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 7.5l-8-4.5-8 4.5v9l8 4.5 8-4.5v-9zm-8-2.6 5.8 3.3-2.6 1.4-5.8-3.3 2.6-1.4zm-6.2 4.4 5.2 2.9v6.3l-5.2-2.9V9.3zm8 9.2v-6.3l5.2-2.9v6.3l-5.2 2.9z"></path>
+</svg>
+</div>
+<div>
+<div class="text-3xl font-black text-slate-800 dark:text-white leading-none">03</div>
+<div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Entregas aguardando</div>
+</div>
+</div>
+<!-- KPI 3: Prestadores dentro -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center gap-3.5 shadow-sm">
+<div class="w-14 h-14 rounded-lg bg-[#f07b10] text-white flex items-center justify-center shrink-0 shadow-sm">
+<svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C7.58 2 4 5.58 4 10v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4c0-4.42-3.58-8-8-8zm-6 9c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm12 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM2 19h20v2H2z"></path>
+</svg>
+</div>
+<div>
+<div class="text-3xl font-black text-slate-800 dark:text-white leading-none">07</div>
+<div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Prestadores dentro</div>
+</div>
+</div>
+<!-- KPI 4: Ocorrências abertas -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center gap-3.5 shadow-sm">
+<div class="w-14 h-14 rounded-lg bg-[#d93829] text-white flex items-center justify-center shrink-0 shadow-sm">
+<svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24">
+<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
+</svg>
+</div>
+<div>
+<div class="text-3xl font-black text-slate-800 dark:text-white leading-none">02</div>
+<div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Ocorrências abertas</div>
+</div>
+</div>
+</div>
+<!-- Linha 2: Grade 3x2 de Ações Rápidas da Portaria -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5" data-purpose="operation-cards-grid">
+<!-- Card 1: Entregas -->
+<button class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 rounded-lg p-4 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition group">
+<div class="w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-12 h-12 text-amber-600 transition-transform group-hover:scale-105" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 7.5l-8-4.5-8 4.5v9l8 4.5 8-4.5v-9zm-8-2.6 5.8 3.3-2.6 1.4-5.8-3.3 2.6-1.4zm-6.2 4.4 5.2 2.9v6.3l-5.2-2.9V9.3zm8 9.2v-6.3l5.2-2.9v6.3l-5.2 2.9z"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-800 dark:text-slate-100 leading-snug">Entregas</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Registrar e controlar entregadores</p>
+</div>
+</button>
+<!-- Card 2: Visitas -->
+<button class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 rounded-lg p-4 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition group">
+<div class="w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-12 h-12 text-[#2463eb] transition-transform group-hover:scale-105" fill="currentColor" viewbox="0 0 24 24">
+<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-800 dark:text-slate-100 leading-snug">Visitas</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Registrar visitantes e autorizações</p>
+</div>
+</button>
+<!-- Card 3: Prestadores de Serviço -->
+<button class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 rounded-lg p-4 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition group">
+<div class="w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-12 h-12 text-yellow-500 transition-transform group-hover:scale-105" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C7.58 2 4 5.58 4 10v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4c0-4.42-3.58-8-8-8zm-6 9c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm12 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM2 19h20v2H2z"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-800 dark:text-slate-100 leading-snug">Prestadores de Serviço</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Controlar profissionais e serviços</p>
+</div>
+</button>
+<!-- Card 4: Ocorrências -->
+<button class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 rounded-lg p-4 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition group">
+<div class="w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-12 h-12 text-red-600 transition-transform group-hover:scale-105" fill="currentColor" viewbox="0 0 24 24">
+<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-800 dark:text-slate-100 leading-snug">Ocorrências</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Registrar, consultar e acompanhar</p>
+</div>
+</button>
+<!-- Card 5: Enviar Mensagem -->
+<button class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 rounded-lg p-4 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition group">
+<div class="w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-12 h-12 text-sky-600 transition-transform group-hover:scale-105" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-800 dark:text-slate-100 leading-snug">Enviar Mensagem</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Comunicar-se com o morador</p>
+</div>
+</button>
+<!-- Card 6: Localizar Unidade -->
+<button class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 rounded-lg p-4 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition group">
+<div class="w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-12 h-12 text-teal-600 transition-transform group-hover:scale-105" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"></path>
+</svg>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-800 dark:text-slate-100 leading-snug">Localizar Unidade</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Pesquisar unidade e enviar localização (Maps)</p>
+</div>
+</button>
+</div>
+<!-- Linha 3: Câmera da Cancela (LPR Reconhecimento) + Adicionar Atalho -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5 mt-auto">
+<!-- Câmera da Cancela (Ocupa 2 Colunas) -->
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm overflow-hidden flex flex-col" data-purpose="barrier-camera-feed">
+<!-- Cabeçalho Cancela -->
+<div class="bg-[#0b5493] dark:bg-blue-950 text-white px-3 py-1.5 flex items-center justify-between">
+<div class="flex items-center gap-2 font-bold text-xs">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path>
+</svg>
+<span>Câmera da Cancela</span>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+<span>Online</span>
+</div>
+</div>
+<!-- Corpo da Câmera: Imagem e Painel de Reconhecimento LPR -->
+<div class="p-2.5 flex flex-col sm:flex-row items-center gap-3 flex-1">
+<!-- Feed em Tempo Real do Veículo na Cancela -->
+<div class="relative w-full sm:w-3/5 h-36 bg-slate-900 rounded-md overflow-hidden border border-slate-300 dark:border-slate-700 shrink-0">
+<img alt="Veículo na cancela de acesso" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNnB7p_HVXRwzWbZTF5Wp9AfecOONcfh316dmXIXWjPueLGs0uwybgMYpC1PoHespyyMBFxPbD4-xfTvm9r3widvK1-cqeyRAhUoEmQbuiiCRqIhdQGszeh4ipaW8ONwQzA-E38pQbgEk40yq0_QAJ0r6aIMNFYwte8bzf3PZEfrwH972z01yB3UttEiHXvBukfEzKsM57u1YpbTKfuMEIGbHb_p1uWN8IrN6w-kw"/>
+<!-- Simulação da Barra da Cancela -->
+<div class="absolute inset-x-0 bottom-4 h-3.5 bg-repeating-linear-gradient flex items-center" style="background: repeating-linear-gradient(45deg, #dc2626, #dc2626 15px, #ffffff 15px, #ffffff 30px); opacity: 0.95; box-shadow: 0 2px 4px rgba(0,0,0,0.5);"></div>
+</div>
+<!-- Reconhecimento de Placa -->
+<div class="w-full sm:w-2/5 flex flex-col items-center justify-center text-center py-1">
+<span class="text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">Placa Reconhecida</span>
+<!-- Placa Mercosul Padrão Realista -->
+<div class="mercosul-plate mb-2">
+<div class="mercosul-header">
+<span>BRASIL</span>
+<div class="w-4 h-2.5 bg-green-700 rounded-xs flex items-center justify-center">
+<div class="w-2 h-1.5 bg-yellow-400 rotate-45"></div>
+</div>
+</div>
+<div class="mercosul-code">FRT-2B47</div>
+</div>
+<!-- Status Validação -->
+<div class="flex items-center gap-1.5 font-bold text-emerald-600 dark:text-emerald-400 text-xs">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path>
+</svg>
+<span>Acesso Permitido</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Adicionar Atalho -->
+<button class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-400 bg-white/60 dark:bg-slate-900/60 rounded-lg p-4 flex flex-col items-center justify-center gap-2 hover:bg-white dark:hover:bg-slate-900 transition group h-full min-h-[160px]" data-purpose="add-shortcut-button">
+<div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 group-hover:text-blue-600 group-hover:bg-blue-50 dark:group-hover:bg-slate-700 flex items-center justify-center transition">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</div>
+<span class="font-semibold text-slate-500 dark:text-slate-400 group-hover:text-blue-600 text-xs transition">Adicionar Atalho</span>
+</button>
+</div>
+</section>
+<!-- END: CentralDashboardArea -->
+</main>
+<!-- END: MainContentGrid -->
+<!-- BEGIN: BottomStatusBar -->
+<footer class="h-6 bg-slate-200 dark:bg-slate-900 border-t border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-400 px-3 flex items-center justify-between text-[11px] shrink-0" data-purpose="windows-bottom-status-bar">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-700 dark:text-slate-300">COMERIUM ACESSO</span>
+<span class="text-slate-500">v1.0.0</span>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-blue-600" fill="currentColor" viewbox="0 0 20 20">
+<path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z"></path>
+<path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z"></path>
+<path d="M17 4c0 1.657-3.134 3-7 3S3 5.657 3 4s3.134-3 7-3 7 1.343 7 3z"></path>
+</svg>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span>Conectado ao Servidor</span>
+</div>
+<div class="flex items-center gap-1.5 border-l border-slate-300 dark:border-slate-700 pl-4">
+<svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" fill-rule="evenodd"></path>
+</svg>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span>Agente Local Ativo</span>
+</div>
+</div>
+</footer>
+<!-- END: BottomStatusBar -->
+<!-- BEGIN: InteractiveHandlers -->
+<script data-purpose="interactivity">
+    // Alternância do Modo Noturno / Claro
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Recolhimento suave do painel lateral de movimentações
+    const collapseSidebarBtn = document.getElementById('collapseSidebarBtn');
+    const sidebarMovements = document.getElementById('sidebarMovements');
+    let isCollapsed = false;
+
+    collapseSidebarBtn.addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      if (isCollapsed) {
+        sidebarMovements.classList.add('w-12');
+        sidebarMovements.classList.remove('w-80');
+        sidebarMovements.querySelector('h2').classList.add('hidden');
+        sidebarMovements.querySelector('div:last-child').classList.add('hidden');
+        collapseSidebarBtn.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+          </svg>
+        `;
+      } else {
+        sidebarMovements.classList.remove('w-12');
+        sidebarMovements.classList.add('w-80');
+        sidebarMovements.querySelector('h2').classList.remove('hidden');
+        sidebarMovements.querySelector('div:last-child').classList.remove('hidden');
+        collapseSidebarBtn.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+        `;
+      }
+    });
+  </script>
+<!-- END: InteractiveHandlers -->
+</body></html>

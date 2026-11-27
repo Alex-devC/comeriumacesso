@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.npm-cache/
+logs/
+package-lock.json
+.env
+.env.*
+!.env.example

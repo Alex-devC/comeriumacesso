@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>COMERIUM ACESSO - Controle de Acesso</title>
+<!-- Tailwind CSS v3 CDN com plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Ícones Font Awesome para recriação visual exata dos ícones corporativos -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<!-- BEGIN: CustomStyles -->
+<style data-purpose="typography">
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+  </style>
+<style data-purpose="theme-palette">
+    :root {
+      --win-header: #002d5a;
+      --win-ribbon-tab: #004b93;
+      --win-ribbon-active: #ffffff;
+      --win-ribbon-bg: #eef3f8;
+      --win-border-light: #b9cbe0;
+      --win-input-border: #9fb6cf;
+      --win-panel-bg: #ffffff;
+      --win-status-bg: #e6eff7;
+    }
+  </style>
+<style data-purpose="form-controls">
+    /* Altura consistente e compacta padrão Desktop WinForms/Fluent */
+    .field-input {
+      height: 29px;
+      font-size: 12.5px;
+      border: 1px solid #a4b7cc;
+      border-radius: 4px;
+      padding: 2px 8px;
+      color: #1e293b;
+      background-color: #ffffff;
+      transition: all 0.15s ease-in-out;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 1.5px rgba(2, 132, 199, 0.35);
+    }
+    .field-input:read-only {
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .btn-action-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #c3d4e8;
+      font-size: 12px;
+      font-weight: 500;
+      background: linear-gradient(to bottom, #ffffff, #f1f6fb);
+      color: #1e293b;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.1s ease;
+    }
+    .btn-action-tool:hover {
+      background: linear-gradient(to bottom, #f8fbfe, #e2edf8);
+      border-color: #8bb1d6;
+    }
+    .btn-action-tool:active {
+      background: #dce9f5;
+    }
+  </style>
+<!-- END: CustomStyles -->
+</head>
+<body class="bg-[#d9e5f3] h-screen w-screen flex flex-col overflow-hidden text-slate-800">
+<!-- BEGIN: WindowsTitleBar -->
+<header class="bg-[#002b55] text-white h-7 flex items-center justify-between px-2 select-none shrink-0" data-purpose="window-titlebar">
+<div class="flex items-center gap-2">
+<!-- Logotipo e Título Geral -->
+<div class="w-4 h-4 bg-white/20 rounded flex items-center justify-center text-xs">
+<i class="fa-solid fa-shield-halved text-[#60a5fa] text-[10px]"></i>
+</div>
+<span class="text-xs font-semibold tracking-wide flex items-center gap-1.5">
+        COMERIUM ACESSO - Controle de Acesso
+      </span>
+</div>
+<!-- Controles de Janela do Windows -->
+<div class="flex items-center text-xs h-full -mr-2">
+<button class="px-3 h-full hover:bg-white/10 flex items-center justify-center transition-colors" title="Minimizar">
+<span class="text-xs">―</span>
+</button>
+<button class="px-3 h-full hover:bg-white/10 flex items-center justify-center transition-colors" title="Maximizar">
+<span class="text-xs">□</span>
+</button>
+<button class="px-3.5 h-full hover:bg-red-600 flex items-center justify-center transition-colors" title="Fechar">
+<span class="text-xs font-bold">✕</span>
+</button>
+</div>
+</header>
+<!-- END: WindowsTitleBar -->
+<!-- BEGIN: RibbonMenu -->
+<nav class="bg-[#003c77] border-b border-[#00284e] shrink-0" data-purpose="ribbon-navigation">
+<!-- Linha de Abas Ribbon -->
+<div class="flex items-end px-1 gap-0.5 pt-1 text-xs">
+<button class="flex items-center gap-1.5 px-3 py-1 bg-[#004f98] text-white hover:bg-[#005ba8] rounded-t font-semibold transition-colors">
+<i class="fa-solid fa-bars text-[11px]"></i>
+<span>Menu Principal</span>
+</button>
+<button class="px-3 py-1 text-slate-200 hover:text-white hover:bg-white/10 rounded-t font-medium transition-colors">
+        Início
+      </button>
+<button class="px-4 py-1.5 bg-[#eef4fa] text-[#003870] font-bold rounded-t shadow-sm flex items-center gap-1 border-t border-x border-[#b0c8e2]">
+        Cadastros
+      </button>
+<button class="px-3 py-1 text-slate-200 hover:text-white hover:bg-white/10 rounded-t font-medium transition-colors">
+        Funções
+      </button>
+<button class="px-3 py-1 text-slate-200 hover:text-white hover:bg-white/10 rounded-t font-medium transition-colors">
+        Relatórios
+      </button>
+<button class="px-3 py-1 text-slate-200 hover:text-white hover:bg-white/10 rounded-t font-medium transition-colors">
+        Configurações
+      </button>
+</div>
+<!-- Painel de Ações do Ribbon Cadastros -->
+<div class="bg-[#f0f5fb] border-t border-[#b6cce4] px-3 py-1.5 flex items-stretch justify-between shadow-[0_2px_4px_rgba(0,0,0,0.06)]">
+<div class="flex items-center gap-3">
+<!-- Bloco 1: Cadastros de Pessoas -->
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1">
+<!-- Moradores (Ativo/Destacado) -->
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded bg-[#cfe2f7] border border-[#7ba7d7] text-[#003b75] shadow-inner font-semibold">
+<i class="fa-solid fa-id-badge text-xl text-[#0284c7]"></i>
+<span class="text-[11px] mt-1 font-bold">Moradores</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded hover:bg-[#e2edf8] border border-transparent hover:border-[#b8d1ea] text-slate-700 transition">
+<i class="fa-solid fa-user text-xl text-blue-500"></i>
+<span class="text-[11px] mt-1">Pessoas</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded hover:bg-[#e2edf8] border border-transparent hover:border-[#b8d1ea] text-slate-700 transition">
+<i class="fa-solid fa-users text-xl text-cyan-600"></i>
+<span class="text-[11px] mt-1">Visitantes</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded hover:bg-[#e2edf8] border border-transparent hover:border-[#b8d1ea] text-slate-700 transition">
+<i class="fa-solid fa-box text-xl text-amber-500"></i>
+<span class="text-[11px] mt-1">Entregadores</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded hover:bg-[#e2edf8] border border-transparent hover:border-[#b8d1ea] text-slate-700 transition">
+<i class="fa-solid fa-helmet-safety text-xl text-yellow-500"></i>
+<span class="text-[11px] mt-1">Prestadores</span>
+</button>
+</div>
+<span class="text-[10px] text-slate-500 font-medium tracking-tight mt-0.5">Cadastros de Pessoas</span>
+</div>
+<div class="w-[1px] h-14 bg-slate-300 mx-1"></div>
+<!-- Bloco 2: Estrutura e Acessos -->
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1">
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded hover:bg-[#e2edf8] border border-transparent hover:border-[#b8d1ea] text-slate-700 transition">
+<i class="fa-solid fa-city text-xl text-blue-600"></i>
+<span class="text-[11px] mt-1">Empresas</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded hover:bg-[#e2edf8] border border-transparent hover:border-[#b8d1ea] text-slate-700 transition">
+<i class="fa-solid fa-building-user text-xl text-teal-600"></i>
+<span class="text-[11px] mt-1">Unidades</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded hover:bg-[#e2edf8] border border-transparent hover:border-[#b8d1ea] text-slate-700 transition">
+<i class="fa-solid fa-desktop text-xl text-slate-600"></i>
+<span class="text-[11px] mt-1">Equipamentos</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-14 rounded hover:bg-[#e2edf8] border border-transparent hover:border-[#b8d1ea] text-slate-700 transition">
+<i class="fa-solid fa-user-gear text-xl text-indigo-600"></i>
+<span class="text-[11px] mt-1">Usuários</span>
+</button>
+</div>
+<span class="text-[10px] text-slate-500 font-medium tracking-tight mt-0.5">Estrutura e Acessos</span>
+</div>
+</div>
+<!-- Atalhos Rápidos da Direita Ribbon -->
+<div class="flex items-center border-l border-slate-300 pl-3">
+<div class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+<button class="flex items-center gap-1.5 text-slate-700 hover:text-blue-700">
+<i class="fa-solid fa-circle-question text-blue-500"></i>
+<span>Ajuda (F1)</span>
+</button>
+<button class="flex items-center gap-1.5 text-slate-700 hover:text-blue-700 font-semibold">
+<i class="fa-solid fa-plus text-green-600"></i>
+<span>Novo (F2)</span>
+</button>
+<button class="flex items-center gap-1.5 text-slate-700 hover:text-blue-700">
+<i class="fa-solid fa-magnifying-glass text-blue-600"></i>
+<span>Pesquisar (F3)</span>
+</button>
+<button class="flex items-center gap-1.5 text-slate-700 hover:text-blue-700 font-semibold">
+<i class="fa-solid fa-floppy-disk text-blue-600"></i>
+<span>Salvar (F4)</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- END: RibbonMenu -->
+<!-- BEGIN: SubHeaderStatusBar -->
+<section class="bg-[#e4ecf5] border-b border-[#c4d7ec] px-3 py-1 flex items-center justify-between text-xs text-slate-700 shrink-0" data-purpose="session-indicator-bar">
+<div class="flex items-center gap-4 flex-wrap">
+<!-- Identificação do Condomínio -->
+<div class="flex items-center gap-1.5 font-bold text-[#002f5e]">
+<i class="fa-solid fa-building text-blue-700"></i>
+<span>Condomínio Residencial Jardim das Palmeiras</span>
+</div>
+<div class="h-3 w-[1px] bg-slate-400"></div>
+<!-- Usuário Ativo -->
+<div class="flex items-center gap-1.5">
+<i class="fa-solid fa-user-circle text-slate-600"></i>
+<span>Usuário: <strong class="font-semibold text-slate-900">Alex Fabiano Longo</strong></span>
+</div>
+<div class="h-3 w-[1px] bg-slate-400"></div>
+<!-- Perfil Operacional -->
+<div class="flex items-center gap-1.5">
+<i class="fa-solid fa-id-card-clip text-slate-600"></i>
+<span>Perfil: <strong class="font-semibold text-slate-900">Porteiro</strong></span>
+</div>
+<div class="h-3 w-[1px] bg-slate-400"></div>
+<!-- Data e Hora -->
+<div class="flex items-center gap-1.5">
+<i class="fa-regular fa-calendar-days text-blue-700"></i>
+<span class="font-medium">26/11/2026 (Qui) 14:32</span>
+</div>
+</div>
+<!-- Indicadores de Status Operacional e Tema -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm animate-pulse"></span>
+<span class="text-[11px] font-semibold text-slate-700">Servidor: Online</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm"></span>
+<span class="text-[11px] font-semibold text-slate-700">Agente: Online</span>
+</div>
+<button class="p-1 rounded hover:bg-slate-300 text-slate-600 ml-1" title="Alternar Tema Claro/Escuro">
+<i class="fa-solid fa-sun text-amber-500 text-xs"></i>
+</button>
+</div>
+</section>
+<!-- END: SubHeaderStatusBar -->
+<!-- BEGIN: MainContentArea -->
+<main class="flex-1 flex overflow-hidden p-2 gap-2 bg-[#d7e3f1]" data-purpose="workspace-container">
+<!-- BEGIN: LeftSidebarTree -->
+<aside class="w-52 bg-white rounded-md border border-[#afc7e2] shadow-sm flex flex-col shrink-0 overflow-hidden" data-purpose="sidebar-tree-menu">
+<div class="bg-[#00427a] text-white px-2.5 py-1.5 flex items-center justify-between font-semibold text-xs">
+<span class="flex items-center gap-1.5">
+<i class="fa-solid fa-folder-tree text-sky-300"></i>
+          Cadastros
+        </span>
+<button class="text-white/80 hover:text-white" title="Recolher painel">
+<i class="fa-solid fa-chevron-left text-[11px]"></i>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-1.5 text-xs text-slate-700 space-y-1">
+<!-- Grupo Expandido Pessoas -->
+<div>
+<div class="flex items-center gap-1.5 font-bold text-slate-800 py-1 px-1.5 cursor-pointer hover:bg-slate-100 rounded">
+<i class="fa-solid fa-caret-down text-slate-500 text-xs"></i>
+<i class="fa-solid fa-users text-blue-600"></i>
+<span>Pessoas</span>
+</div>
+<!-- Subitens -->
+<div class="pl-4 space-y-0.5 mt-0.5">
+<div class="flex items-center gap-2 py-1 px-2 rounded bg-[#d6e7f9] border border-[#9ac2ec] text-[#003870] font-semibold">
+<i class="fa-solid fa-house-user text-blue-700"></i>
+<span>Moradores</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 rounded hover:bg-slate-100 text-slate-700 cursor-pointer">
+<i class="fa-solid fa-user-tag text-cyan-600"></i>
+<span>Visitantes</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 rounded hover:bg-slate-100 text-slate-700 cursor-pointer">
+<i class="fa-solid fa-dolly text-amber-600"></i>
+<span>Entregadores</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 rounded hover:bg-slate-100 text-slate-700 cursor-pointer">
+<i class="fa-solid fa-helmet-safety text-yellow-600"></i>
+<span>Prestadores</span>
+</div>
+</div>
+</div>
+<!-- Grupos Fechados -->
+<div class="flex items-center gap-1.5 py-1 px-1.5 text-slate-700 cursor-pointer hover:bg-slate-100 rounded font-medium">
+<i class="fa-solid fa-caret-right text-slate-400 text-xs"></i>
+<i class="fa-solid fa-building text-blue-600"></i>
+<span>Empresas</span>
+</div>
+<div class="flex items-center gap-1.5 py-1 px-1.5 text-slate-700 cursor-pointer hover:bg-slate-100 rounded font-medium">
+<i class="fa-solid fa-caret-right text-slate-400 text-xs"></i>
+<i class="fa-solid fa-door-open text-teal-600"></i>
+<span>Unidades</span>
+</div>
+<div class="flex items-center gap-1.5 py-1 px-1.5 text-slate-700 cursor-pointer hover:bg-slate-100 rounded font-medium">
+<i class="fa-solid fa-caret-right text-slate-400 text-xs"></i>
+<i class="fa-solid fa-network-wired text-slate-600"></i>
+<span>Equipamentos</span>
+</div>
+<div class="flex items-center gap-1.5 py-1 px-1.5 text-slate-700 cursor-pointer hover:bg-slate-100 rounded font-medium">
+<i class="fa-solid fa-caret-right text-slate-400 text-xs"></i>
+<i class="fa-solid fa-users-gear text-indigo-600"></i>
+<span>Usuários</span>
+</div>
+</div>
+</aside>
+<!-- END: LeftSidebarTree -->
+<!-- BEGIN: FormWorkspace -->
+<section class="flex-1 flex flex-col bg-white rounded-md border border-[#adc5df] shadow-sm overflow-hidden" data-purpose="active-screen-panel">
+<!-- Guia de Aba Interna (Window Tab) -->
+<div class="bg-[#d2e0f0] border-b border-[#a9c3df] px-2 pt-1.5 flex items-center justify-between shrink-0">
+<div class="flex items-center">
+<div class="bg-white border-t border-x border-[#9bbbdc] rounded-t-md px-3 py-1 flex items-center gap-2 text-xs font-bold text-[#003b73] shadow-sm">
+<i class="fa-solid fa-house-user text-blue-600"></i>
+<span>Cadastro de Morador</span>
+<button class="ml-2 hover:bg-slate-200 text-slate-500 hover:text-slate-800 rounded px-1" title="Fechar aba">✕</button>
+</div>
+</div>
+</div>
+<!-- Barra de Ações / Toolbar (F2, F3, F4, ...) -->
+<div class="bg-[#f8fafd] border-b border-[#ccdcee] px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap shrink-0" data-purpose="form-actions-toolbar">
+<button class="btn-action-tool">
+<i class="fa-solid fa-plus text-blue-600 font-bold"></i>
+<span>F2 - Novo</span>
+</button>
+<button class="btn-action-tool">
+<i class="fa-solid fa-magnifying-glass text-blue-600"></i>
+<span>F3 - Pesquisar</span>
+</button>
+<button class="btn-action-tool bg-blue-50/60 font-semibold text-blue-900 border-blue-300">
+<i class="fa-solid fa-floppy-disk text-blue-600"></i>
+<span>F4 - Salvar</span>
+</button>
+<button class="btn-action-tool">
+<i class="fa-solid fa-pen text-amber-600"></i>
+<span>F6 - Alterar</span>
+</button>
+<button class="btn-action-tool">
+<i class="fa-solid fa-xmark text-red-600 font-bold"></i>
+<span>F7 - Excluir</span>
+</button>
+<button class="btn-action-tool">
+<i class="fa-solid fa-eraser text-rose-500"></i>
+<span>F8 - Limpar</span>
+</button>
+<div class="h-5 w-[1px] bg-slate-300 mx-1"></div>
+<button class="btn-action-tool">
+<i class="fa-solid fa-arrows-rotate text-emerald-600"></i>
+<span>F5 - Atualizar</span>
+</button>
+<button class="btn-action-tool text-slate-700">
+<i class="fa-solid fa-arrow-right-from-bracket text-red-500"></i>
+<span>Fechar (Esc)</span>
+</button>
+</div>
+<!-- Abas Internas da Entidade Morador -->
+<div class="bg-[#eef4fa] border-b border-[#bfd3e6] px-2 flex items-center gap-1 shrink-0 overflow-x-auto" data-purpose="entity-tabs">
+<button class="px-3.5 py-1.5 bg-white border-t-2 border-t-blue-600 border-x border-[#bfd3e6] font-bold text-xs text-[#003666] rounded-t flex items-center gap-1.5 shadow-sm -mb-[1px]">
+<i class="fa-solid fa-address-card text-blue-600"></i>
+<span>Dados do Morador</span>
+</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5 rounded-t hover:bg-white/40">
+<i class="fa-solid fa-cubes text-slate-500"></i>
+<span>Complementares</span>
+</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5 rounded-t hover:bg-white/40">
+<i class="fa-solid fa-car text-slate-500"></i>
+<span>Veículos</span>
+</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5 rounded-t hover:bg-white/40">
+<i class="fa-solid fa-credit-card text-slate-500"></i>
+<span>Credenciais / Acessos</span>
+</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5 rounded-t hover:bg-white/40">
+<i class="fa-solid fa-clipboard-check text-slate-500"></i>
+<span>Autorizações</span>
+</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5 rounded-t hover:bg-white/40">
+<i class="fa-solid fa-paperclip text-slate-500"></i>
+<span>Documentos</span>
+</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5 rounded-t hover:bg-white/40">
+<i class="fa-solid fa-comment-dots text-slate-500"></i>
+<span>Observações</span>
+</button>
+</div>
+<!-- Área de Formulário com Scroll Suave se necessário -->
+<div class="flex-1 p-3.5 overflow-y-auto bg-white space-y-3" data-purpose="resident-form-body">
+<!-- LINHA 1: Identificação Básica + Bloco de Foto 3x4 -->
+<div class="flex flex-col lg:flex-row gap-3">
+<!-- Bloco Identificação -->
+<fieldset class="flex-1 border border-[#b2c8e0] rounded-md p-3 relative pt-3.5" data-purpose="fieldset-identification">
+<legend class="px-2 text-xs font-bold text-[#00396c] flex items-center gap-1.5">
+<i class="fa-solid fa-circle-user text-blue-600"></i>
+              Identificação
+            </legend>
+<div class="grid grid-cols-12 gap-2.5">
+<!-- Código -->
+<div class="col-span-12 sm:col-span-2">
+<label class="field-label">Código</label>
+<input class="field-input w-full font-mono text-center font-bold" readonly="" type="text" value="000125"/>
+</div>
+<!-- Nome Completo -->
+<div class="col-span-12 sm:col-span-7">
+<label class="field-label">Nome completo <span class="text-red-500">*</span></label>
+<input class="field-input w-full font-medium" type="text" value="Alex Fabiano Longo"/>
+</div>
+<!-- CPF -->
+<div class="col-span-12 sm:col-span-3">
+<label class="field-label">CPF</label>
+<input class="field-input w-full" type="text" value="123.456.789-00"/>
+</div>
+<!-- RG -->
+<div class="col-span-12 sm:col-span-4">
+<label class="field-label">RG</label>
+<input class="field-input w-full" type="text" value="26.987.654-3"/>
+</div>
+<!-- Data de Nascimento -->
+<div class="col-span-12 sm:col-span-3">
+<label class="field-label">Data de nascimento</label>
+<div class="relative flex items-center">
+<input class="field-input w-full pr-7" type="text" value="13/11/1978"/>
+<i class="fa-regular fa-calendar text-blue-600 absolute right-2 pointer-events-none text-xs"></i>
+</div>
+</div>
+<!-- Sexo -->
+<div class="col-span-12 sm:col-span-2">
+<label class="field-label">Sexo</label>
+<select class="field-input w-full py-0">
+<option selected="">Masculino</option>
+<option>Feminino</option>
+<option>Outro</option>
+</select>
+</div>
+<!-- Estado Civil -->
+<div class="col-span-12 sm:col-span-3">
+<label class="field-label">Estado civil</label>
+<select class="field-input w-full py-0">
+<option selected="">Casado(a)</option>
+<option>Solteiro(a)</option>
+<option>Divorciado(a)</option>
+<option>Viúvo(a)</option>
+</select>
+</div>
+</div>
+</fieldset>
+<!-- Bloco Fotografia do Morador -->
+<div class="w-full lg:w-72 border border-[#b2c8e0] rounded-md p-2.5 flex items-center gap-3 bg-[#f8fbfe] shrink-0" data-purpose="photo-capture-box">
+<!-- Moldura da Foto 3:4 -->
+<div class="w-24 h-32 rounded border-2 border-slate-300 bg-slate-200 overflow-hidden shadow-sm shrink-0 flex items-center justify-center">
+<img alt="Foto de Identificação do Morador Alex Fabiano Longo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw_a_pS4WhBmXJ5IeadMhV0GP9BKXel7b9Npqfu-2e0A6it1uCTUsGAUwZ_rUFNSt7yzMJfmJVZPtXW85ELKgwEdHAlebKRYIJlZqPgurq8iBuXpxn1j4QA1sevGIVbfHwloYErE8yxfcnMA3ccj8eH1GyyLG1chnN0Jhhszg_3N7qZkC5V3jN-KaOfawFgQO4huB2lYIH6hOn4qQEduA0R1IHX9_9h-uemIQrFDY"/>
+</div>
+<!-- Botões de Controle de Foto -->
+<div class="flex-1 flex flex-col gap-1.5 justify-center">
+<button class="btn-action-tool w-full justify-start text-[11px] py-1">
+<i class="fa-solid fa-camera text-blue-600"></i>
+<span>Capturar (Webcam)</span>
+</button>
+<button class="btn-action-tool w-full justify-start text-[11px] py-1">
+<i class="fa-solid fa-folder-open text-amber-500"></i>
+<span>Carregar Foto</span>
+</button>
+<button class="btn-action-tool w-full justify-start text-[11px] py-1 text-red-600 hover:text-red-700">
+<i class="fa-solid fa-trash-can text-red-500"></i>
+<span>Remover Foto</span>
+</button>
+</div>
+</div>
+</div>
+<!-- LINHA 2: Bloco Contato -->
+<fieldset class="border border-[#b2c8e0] rounded-md p-3 relative pt-3.5" data-purpose="fieldset-contact">
+<legend class="px-2 text-xs font-bold text-[#00396c] flex items-center gap-1.5">
+<i class="fa-solid fa-phone text-blue-600"></i>
+            Contato
+          </legend>
+<div class="grid grid-cols-12 gap-2.5">
+<!-- Telefone 1 / WhatsApp -->
+<div class="col-span-12 sm:col-span-3">
+<label class="field-label">Telefone 1</label>
+<div class="relative flex items-center">
+<input class="field-input w-full pr-7 font-mono" type="text" value="(17) 99700-1234"/>
+<i class="fa-brands fa-whatsapp text-emerald-600 text-sm absolute right-2 pointer-events-none"></i>
+</div>
+</div>
+<!-- Telefone 2 -->
+<div class="col-span-12 sm:col-span-3">
+<label class="field-label">Telefone 2</label>
+<input class="field-input w-full font-mono" type="text" value="(17) 3234-5678"/>
+</div>
+<!-- E-mail -->
+<div class="col-span-12 sm:col-span-6">
+<label class="field-label">E-mail</label>
+<input class="field-input w-full" type="email" value="alex@comerium.com.br"/>
+</div>
+</div>
+</fieldset>
+<!-- LINHA 3: Bloco Endereço & Bloco Unidade/Vínculo -->
+<div class="grid grid-cols-12 gap-3">
+<!-- Bloco Endereço -->
+<fieldset class="col-span-12 lg:col-span-8 border border-[#b2c8e0] rounded-md p-3 relative pt-3.5" data-purpose="fieldset-address">
+<legend class="px-2 text-xs font-bold text-[#00396c] flex items-center gap-1.5">
+<i class="fa-solid fa-location-dot text-blue-600"></i>
+              Endereço <span class="font-normal text-slate-500 text-[11px]">(opcional)</span>
+</legend>
+<div class="grid grid-cols-12 gap-2.5">
+<!-- Logradouro -->
+<div class="col-span-12 sm:col-span-7">
+<label class="field-label">Logradouro</label>
+<input class="field-input w-full" type="text" value="Rua das Palmeiras"/>
+</div>
+<!-- Número -->
+<div class="col-span-12 sm:col-span-2">
+<label class="field-label">Número</label>
+<input class="field-input w-full text-center" type="text" value="250"/>
+</div>
+<!-- Complemento -->
+<div class="col-span-12 sm:col-span-3">
+<label class="field-label">Complemento</label>
+<input class="field-input w-full" type="text" value="Apto 101"/>
+</div>
+<!-- Bairro -->
+<div class="col-span-12 sm:col-span-4">
+<label class="field-label">Bairro</label>
+<input class="field-input w-full" type="text" value="Jardim das Palmeiras"/>
+</div>
+<!-- Cidade -->
+<div class="col-span-12 sm:col-span-4">
+<label class="field-label">Cidade</label>
+<input class="field-input w-full" type="text" value="São José do Rio Preto"/>
+</div>
+<!-- UF -->
+<div class="col-span-12 sm:col-span-1">
+<label class="field-label">UF</label>
+<select class="field-input w-full py-0 px-1 text-center font-bold">
+<option selected="">SP</option>
+<option>MG</option>
+<option>RJ</option>
+<option>PR</option>
+</select>
+</div>
+<!-- CEP com Busca -->
+<div class="col-span-12 sm:col-span-3">
+<label class="field-label">CEP</label>
+<div class="flex items-center gap-1">
+<input class="field-input w-full font-mono" type="text" value="15090-000"/>
+<button class="field-input !w-8 flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-blue-600" title="Consultar CEP" type="button">
+<i class="fa-solid fa-magnifying-glass text-xs"></i>
+</button>
+</div>
+</div>
+</div>
+</fieldset>
+<!-- Bloco Unidade / Vínculo -->
+<fieldset class="col-span-12 lg:col-span-4 border border-[#b2c8e0] rounded-md p-3 relative pt-3.5 bg-[#fbfdff]" data-purpose="fieldset-unit-link">
+<legend class="px-2 text-xs font-bold text-[#00396c] flex items-center gap-1.5">
+<i class="fa-solid fa-building-circle-check text-blue-600"></i>
+              Unidade / Vínculo
+            </legend>
+<div class="grid grid-cols-12 gap-2.5">
+<!-- Unidade com Pesquisa -->
+<div class="col-span-6">
+<label class="field-label">Unidade <span class="text-red-500">*</span></label>
+<div class="flex items-center gap-1">
+<input class="field-input w-full font-bold text-blue-900" type="text" value="A-101"/>
+<button class="field-input !w-8 flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-blue-600" title="Pesquisar Unidade" type="button">
+<i class="fa-solid fa-magnifying-glass text-xs"></i>
+</button>
+</div>
+</div>
+<!-- Vínculo -->
+<div class="col-span-6">
+<label class="field-label">Vínculo</label>
+<select class="field-input w-full py-0 font-medium">
+<option selected="">Proprietário</option>
+<option>Inquilino</option>
+<option>Familiar / Agregado</option>
+</select>
+</div>
+<!-- Situação -->
+<div class="col-span-6">
+<label class="field-label">Situação <span class="text-red-500">*</span></label>
+<div class="relative">
+<select class="field-input w-full py-0 font-semibold text-emerald-700 pl-6">
+<option selected="">Ativo</option>
+<option>Inativo</option>
+<option>Bloqueado</option>
+</select>
+<i class="fa-solid fa-circle-check text-emerald-600 absolute left-2 top-2 text-xs"></i>
+</div>
+</div>
+<!-- Data de Vínculo -->
+<div class="col-span-6">
+<label class="field-label">Data de vínculo</label>
+<div class="relative flex items-center">
+<input class="field-input w-full pr-7 font-mono" type="text" value="01/03/2020"/>
+<i class="fa-regular fa-calendar text-blue-600 absolute right-2 pointer-events-none text-xs"></i>
+</div>
+</div>
+</div>
+</fieldset>
+</div>
+</div>
+</section>
+<!-- END: FormWorkspace -->
+</main>
+<!-- END: MainContentArea -->
+<!-- BEGIN: DesktopFooterStatusBar -->
+<footer class="bg-[#dbe7f4] border-t border-[#b6cde5] px-3 py-1 text-xs text-slate-700 flex items-center justify-between shrink-0 font-medium select-none" data-purpose="app-footer-statusbar">
+<div class="flex items-center gap-2">
+<span class="font-bold text-[#00386e]">COMERIUM ACESSO</span>
+<span class="text-slate-500 text-[11px]">v1.0.0</span>
+</div>
+<!-- Indicadores Técnicos de Conectividade -->
+<div class="flex items-center gap-4 text-[11.5px]">
+<div class="flex items-center gap-1.5 text-slate-800">
+<i class="fa-solid fa-database text-slate-600 text-xs"></i>
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Conectado ao Servidor</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-800">
+<i class="fa-solid fa-network-wired text-slate-600 text-xs"></i>
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Agente Local Ativo</span>
+</div>
+</div>
+</footer>
+<!-- END: DesktopFooterStatusBar -->
+<!-- BEGIN: KeyboardShortcutsHandler -->
+<script data-purpose="keyboard-navigation">
+    // Simulação visual de teclas de atalho comuns em sistemas desktop (F2, F4, Esc)
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        console.log('Ação Fechar acionada (Esc)');
+      } else if (event.key === 'F4') {
+        event.preventDefault();
+        alert('Registro de Morador salvo com sucesso!');
+      } else if (event.key === 'F2') {
+        event.preventDefault();
+        console.log('Criando novo morador...');
+      }
+    });
+  </script>
+<!-- END: KeyboardShortcutsHandler -->
+</body></html>

@@ -1,0 +1,42 @@
+# Local environment, dependencies and generated output
+.env
+.env.*
+!.env.example
+node_modules/
+.npm-cache/
+*.log
+
+# Generated output, caches and temporary files anywhere in the project
+dist/
+Build/
+coverage/
+.cache/
+tmp/
+temp/
+*.tmp
+*.swp
+*.bak
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Local credentials and private certificates
+.aws/
+.ssh/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Craft Anything workspace records and captures
+/craft.json
+/feed.json
+/usage.json
+/capture/
+/checks/
+/inbox/
+/investigation.cany/
+/pinned/
+/reference/

@@ -1,0 +1,27 @@
+# Ambientes locais e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependências, builds e cache
+node_modules/
+dist/
+coverage/
+.npm-cache/
+*.tsbuildinfo
+
+# Logs e temporários
+logs/*
+!logs/.gitkeep
+*.log
+tmp/
+temp/
+*.tmp
+*.swp
+*.bak
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

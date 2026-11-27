@@ -1,0 +1,26 @@
+node_modules/
+dist/
+Build/
+shots/
+.sea-*/
+.npm-cache/
+.env
+.env.*
+!.env.example
+*.log
+
+# Local credentials, caches and temporary files
+.cache/
+coverage/
+tmp/
+temp/
+*.tmp
+*.swp
+*.bak
+*.tsbuildinfo
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db

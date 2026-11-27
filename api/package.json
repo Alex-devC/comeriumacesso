@@ -1,0 +1,65 @@
+{
+  "name": "comerium-acesso-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Estrutura técnica inicial da API COMERIUM ACESSO",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "start": "node --require ts-node/register src/main.ts",
+    "start:dev": "cross-env NODE_ENV=development node --watch --require ts-node/register src/main.ts",
+    "start:prod": "cross-env NODE_ENV=production node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "cross-env NODE_ENV=test jest --runInBand",
+    "test:unit": "npm test -- --testPathPatterns=src/",
+    "test:e2e": "npm test -- --testPathPatterns=tests/",
+    "test:smoke": "npm run build && node --test tests/production.smoke.cjs",
+    "test:cov": "npm test -- --coverage",
+    "test:postgresql": "cross-env NODE_ENV=test jest --config jest.postgresql.config.cjs --runInBand",
+    "db:migrate": "node --require ts-node/register src/database/migrate.ts up",
+    "db:migrate:status": "node --require ts-node/register src/database/migrate.ts status",
+    "db:migrate:down": "node --require ts-node/register src/database/migrate.ts down"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "kysely": "^0.28.20",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.0.0"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "test-exclude": {
+      "minimatch": "^11.0.9"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^6.0.3",
+    "cross-env": "^10.0.0",
+    "eslint": "^10.0.0",
+    "eslint-config-prettier": "^10.0.0",
+    "jest": "^30.0.0",
+    "prettier": "^3.0.0",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

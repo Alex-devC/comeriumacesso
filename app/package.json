@@ -1,0 +1,29 @@
+{
+  "name": "comerium-acesso-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build and runtime entry point for the COMERIUM ACESSO API",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "main": "dist/main.cjs",
+  "scripts": {
+    "setup": "npm --prefix ../api ci",
+    "build": "node scripts/build.mjs",
+    "start": "node dist/main.cjs",
+    "start:prod": "node dist/main.cjs",
+    "start:dev": "npm --prefix ../api run start:dev",
+    "typecheck": "npm --prefix ../api run typecheck",
+    "lint": "npm --prefix ../api run lint",
+    "format:check": "npm --prefix ../api run format:check",
+    "test": "npm --prefix ../api test",
+    "test:smoke": "npm --prefix ../api run test:smoke",
+    "test:postgresql": "npm --prefix ../api run test:postgresql",
+    "test:package": "node --test scripts/package.smoke.cjs",
+    "test:window": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/screenshot-window.smoke.ps1"
+  },
+  "devDependencies": {
+    "postject": "1.0.0-alpha.6"
+  }
+}

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>COMERIUM ACESSO - Controle de Acesso</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Font Awesome Icons for high-fidelity desktop UI icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style data-purpose="desktop-typography">
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      background-color: #EBF2F8;
+    }
+  </style>
+<style data-purpose="component-styling">
+    /* Custom subtle desktop button gradient and borders */
+    .btn-win-subtle {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E6EDF5 100%);
+      border: 1px solid #A8BCCF;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+    }
+    .btn-win-subtle:hover {
+      background: linear-gradient(180deg, #F3F8FC 0%, #DCE7F3 100%);
+      border-color: #7B9BB8;
+    }
+    .btn-win-subtle:active {
+      background: #D5E2F0;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+    }
+
+    /* Native desktop input styling */
+    .input-desktop {
+      background-color: #FFFFFF;
+      border: 1px solid #A7BCCD;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.25;
+      padding: 3px 8px;
+      color: #1A2E44;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .input-desktop:focus {
+      outline: none;
+      border-color: #0066CC;
+      box-shadow: 0 0 0 1px #0066CC;
+    }
+    .input-desktop[readonly] {
+      background-color: #F8FAFC;
+      color: #334155;
+    }
+
+    /* Custom ribbon tab clip and style */
+    .ribbon-tab-active {
+      background-color: #EBF3FA;
+      color: #003B73;
+      font-weight: 600;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      border-left: 1px solid #9ABBD8;
+      border-right: 1px solid #9ABBD8;
+      border-top: 1px solid #9ABBD8;
+      position: relative;
+      bottom: -1px;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden text-slate-800 text-[12px]">
+<!-- BEGIN: WindowTitleBar -->
+<header class="h-8 bg-[#003466] flex items-center justify-between px-2.5 text-white select-none shrink-0 border-b border-[#002244]" data-purpose="title-bar">
+<!-- Brand / Title -->
+<div class="flex items-center space-x-2">
+<!-- Modern Comerium Logo Icon -->
+<img alt="Comerium Acesso" class="h-5 w-5 object-contain rounded-sm bg-white p-0.5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPOHijK_n_CpuZ7SrBHNEJqdRvD_0iODXX4499sXvSaKCsLEPdTbUs7NDlQ0bbYUCnP_eVi1IeJPVq0-O24ucf6Q3fhmTvMeBNf47vW7R8Opl89Tp0WBhUV0anbLGGC_Yb5s0ke03f7gMdb56BYQ_pEeJ4CH4r5i_gIycody2bJWvCK2YhbFdhWGo3Zu11SAzHRL9P1NXCv9cfs4PdEyJcPT_AazCDl41mmvSC67LQ6_X_N_ti9V1V"/>
+<span class="text-[13px] font-semibold tracking-wide antialiased">COMERIUM ACESSO - Controle de Acesso</span>
+</div>
+<!-- Standard Windows Window Controls -->
+<div class="flex items-center text-xs h-full -mr-2.5">
+<button class="h-full px-3.5 hover:bg-[#004B91] transition-colors flex items-center justify-center text-slate-200">
+<i class="fa-solid fa-minus text-[10px]"></i>
+</button>
+<button class="h-full px-3.5 hover:bg-[#004B91] transition-colors flex items-center justify-center text-slate-200">
+<i class="fa-regular fa-square text-[10px]"></i>
+</button>
+<button class="h-full px-4 hover:bg-[#E81123] transition-colors flex items-center justify-center text-slate-200 hover:text-white">
+<i class="fa-solid fa-xmark text-[13px]"></i>
+</button>
+</div>
+</header>
+<!-- END: WindowTitleBar -->
+<!-- BEGIN: RibbonNavigation -->
+<nav class="bg-[#00549A] flex flex-col shrink-0 border-b border-[#92B1CE]" data-purpose="office-ribbon">
+<!-- Ribbon Top Tabs Bar -->
+<div class="flex items-center px-1 text-white text-[12px] font-medium pt-1">
+<button class="px-3 py-1 flex items-center space-x-1.5 hover:bg-[#004580] rounded-t transition-colors text-slate-100">
+<i class="fa-solid fa-house text-sm"></i>
+<span>Menu Principal</span>
+</button>
+<button class="px-3.5 py-1 hover:bg-[#004580] rounded-t transition-colors text-slate-100">Início</button>
+<button class="px-3.5 py-1 hover:bg-[#004580] rounded-t transition-colors text-slate-100">Cadastros</button>
+<button class="px-3.5 py-1 hover:bg-[#004580] rounded-t transition-colors text-slate-100">Funções</button>
+<button class="px-3.5 py-1 hover:bg-[#004580] rounded-t transition-colors text-slate-100">Relatórios</button>
+<!-- Active Ribbon Tab -->
+<button class="px-5 py-1 ribbon-tab-active shadow-sm">Configurações</button>
+</div>
+<!-- Ribbon Content Bar / Tool Shelf -->
+<div class="bg-[#EBF3FA] px-2 py-1 flex items-stretch border-t border-[#9ABBD8] text-[#0A2540] h-[78px]">
+<!-- Group 1: Configurações do Sistema -->
+<div class="flex flex-col items-center justify-between px-2">
+<div class="flex items-center space-x-2 pt-0.5">
+<!-- Item: Geral (Active / Highlighted) -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded border border-[#78A7D1] bg-[#CDE1F4] shadow-inner hover:bg-[#BBD7F0] transition">
+<i class="fa-solid fa-gear text-blue-600 text-lg"></i>
+<span class="text-[11px] font-medium mt-1 leading-none">Geral</span>
+</button>
+<!-- Item: Banco de Dados -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-solid fa-database text-slate-600 text-lg"></i>
+<span class="text-[10.5px] leading-tight text-center mt-1">Banco de Dados</span>
+</button>
+<!-- Item: Licença -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-solid fa-key text-amber-500 text-lg"></i>
+<span class="text-[11px] leading-none mt-1">Licença</span>
+</button>
+</div>
+<span class="text-[10px] text-[#4A6785] font-medium">Configurações do Sistema</span>
+</div>
+<div class="w-px bg-[#CBDCEB] my-1 mx-1.5"></div>
+<!-- Group 2: Segurança e Acesso -->
+<div class="flex flex-col items-center justify-between px-2">
+<div class="flex items-center space-x-2 pt-0.5">
+<!-- Item: Usuários -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-solid fa-users text-blue-500 text-lg"></i>
+<span class="text-[11px] leading-none mt-1">Usuários</span>
+</button>
+<!-- Item: Perfis e Permissões -->
+<button class="flex flex-col items-center justify-center w-16 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-solid fa-shield-halved text-blue-600 text-lg"></i>
+<span class="text-[10px] leading-tight text-center mt-1">Perfis e Permissões</span>
+</button>
+</div>
+<span class="text-[10px] text-[#4A6785] font-medium">Segurança e Acesso</span>
+</div>
+<div class="w-px bg-[#CBDCEB] my-1 mx-1.5"></div>
+<!-- Group 3: Aplicação -->
+<div class="flex flex-col items-center justify-between px-2">
+<div class="flex items-center space-x-2 pt-0.5">
+<!-- Item: Parâmetros -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-solid fa-sliders text-blue-500 text-lg"></i>
+<span class="text-[11px] leading-none mt-1">Parâmetros</span>
+</button>
+<!-- Item: Empresa / Cliente -->
+<button class="flex flex-col items-center justify-center w-16 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-regular fa-building text-blue-600 text-lg"></i>
+<span class="text-[10px] leading-tight text-center mt-1">Empresa / Cliente</span>
+</button>
+</div>
+<span class="text-[10px] text-[#4A6785] font-medium">Aplicação</span>
+</div>
+<div class="w-px bg-[#CBDCEB] my-1 mx-1.5"></div>
+<!-- Group 4: Administração -->
+<div class="flex flex-col items-center justify-between px-2">
+<div class="flex items-center space-x-2 pt-0.5">
+<!-- Item: Backup -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-solid fa-hard-drive text-emerald-600 text-lg"></i>
+<span class="text-[11px] leading-none mt-1">Backup</span>
+</button>
+<!-- Item: Manutenção -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-solid fa-wrench text-amber-600 text-lg"></i>
+<span class="text-[11px] leading-none mt-1">Manutenção</span>
+</button>
+<!-- Item: Logs -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-regular fa-file-lines text-blue-500 text-lg"></i>
+<span class="text-[11px] leading-none mt-1">Logs</span>
+</button>
+</div>
+<span class="text-[10px] text-[#4A6785] font-medium">Administração</span>
+</div>
+<div class="w-px bg-[#CBDCEB] my-1 mx-1.5"></div>
+<!-- Group 5: Informações -->
+<div class="flex flex-col items-center justify-between px-2">
+<div class="flex items-center space-x-2 pt-0.5">
+<!-- Item: Sobre -->
+<button class="flex flex-col items-center justify-center w-14 h-[48px] rounded hover:bg-[#D9E7F4] border border-transparent hover:border-[#ADC7E0] transition">
+<i class="fa-solid fa-circle-info text-blue-500 text-lg"></i>
+<span class="text-[11px] leading-none mt-1">Sobre</span>
+</button>
+</div>
+<span class="text-[10px] text-[#4A6785] font-medium">Informações</span>
+</div>
+</div>
+</nav>
+<!-- END: RibbonNavigation -->
+<!-- BEGIN: ContextEnvironmentBar -->
+<div class="h-8 bg-[#F0F5FA] border-b border-[#CBD8E6] flex items-center justify-between px-3 text-[11.5px] text-[#1E3A56] shrink-0" data-purpose="context-bar">
+<!-- Left Section: Company & User Details -->
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-1.5 font-bold text-[#0D3866]">
+<i class="fa-regular fa-building text-blue-600 text-[13px]"></i>
+<span>Condomínio Residencial Jardim das Palmeiras</span>
+</div>
+<span class="text-slate-300">|</span>
+<div class="flex items-center space-x-1.5">
+<i class="fa-regular fa-user text-blue-500"></i>
+<span><strong>Usuário:</strong> Alex Fabiano Longo</span>
+</div>
+<span class="text-slate-300">|</span>
+<div class="flex items-center space-x-1.5">
+<i class="fa-solid fa-id-badge text-blue-500"></i>
+<span><strong>Perfil:</strong> Administrador</span>
+</div>
+</div>
+<!-- Right Section: Date & Statuses -->
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-1.5">
+<i class="fa-regular fa-calendar text-blue-600"></i>
+<span class="font-medium text-[#22456B]">26/11/2026 (Qui) 14:32</span>
+</div>
+<div class="flex items-center space-x-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shadow-sm"></span>
+<span class="font-medium">Servidor: <strong>Online</strong></span>
+</div>
+<div class="flex items-center space-x-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shadow-sm"></span>
+<span class="font-medium">Agente: <strong>Online</strong></span>
+</div>
+<div class="flex items-center pl-2 border-l border-[#CBD8E6]">
+<button class="hover:text-blue-700 flex items-center space-x-0.5">
+<i class="fa-regular fa-sun text-slate-600 text-xs"></i>
+<i class="fa-solid fa-caret-down text-[9px] text-slate-500"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- END: ContextEnvironmentBar -->
+<!-- BEGIN: MainContentArea -->
+<div class="flex-1 flex overflow-hidden p-2 space-x-2">
+<!-- BEGIN: LeftSidebarMenu -->
+<aside class="w-48 bg-white rounded-md border border-[#BACFE2] shadow-sm flex flex-col shrink-0 overflow-hidden" data-purpose="settings-sidebar">
+<!-- Sidebar Header -->
+<div class="bg-[#004F9E] text-white px-3 py-1.5 font-bold text-xs flex items-center justify-between tracking-wide">
+<span>Configurações</span>
+</div>
+<!-- Navigation List -->
+<div class="flex-1 overflow-y-auto py-1 px-1 space-y-0.5 text-[#1B3654] text-xs">
+<!-- Geral (Active) -->
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded bg-[#DCEBF8] font-semibold text-[#004A8F] border border-[#B6D5F2]" href="#">
+<i class="fa-solid fa-gear text-blue-600 w-4 text-center"></i>
+<span>Geral</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-solid fa-database text-slate-500 w-4 text-center"></i>
+<span>Banco de Dados</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-solid fa-key text-amber-500 w-4 text-center"></i>
+<span>Licença</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-solid fa-users text-blue-500 w-4 text-center"></i>
+<span>Usuários</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-solid fa-shield-halved text-blue-600 w-4 text-center"></i>
+<span>Perfis e Permissões</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-solid fa-sliders text-blue-500 w-4 text-center"></i>
+<span>Parâmetros</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-row" href="#">
+<i class="fa-regular fa-building text-blue-600 w-4 text-center"></i>
+<span>Empresa / Cliente</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-solid fa-hard-drive text-emerald-600 w-4 text-center"></i>
+<span>Backup</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-solid fa-wrench text-amber-600 w-4 text-center"></i>
+<span>Manutenção</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-regular fa-file-lines text-blue-500 w-4 text-center"></i>
+<span>Logs</span>
+</a>
+<a class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-[#EFF5FB] transition-colors" href="#">
+<i class="fa-solid fa-circle-info text-blue-500 w-4 text-center"></i>
+<span>Sobre</span>
+</a>
+</div>
+</aside>
+<!-- END: LeftSidebarMenu -->
+<!-- BEGIN: WorkspacePanel -->
+<main class="flex-1 bg-white rounded-md border border-[#BACFE2] shadow-sm flex flex-col overflow-hidden" data-purpose="settings-content">
+<!-- Workspace Inner Tab Bar -->
+<div class="h-8 bg-[#F0F5FA] border-b border-[#CBD9E7] flex items-center px-2">
+<div class="flex items-center space-x-2 bg-white px-3 py-1 rounded-t border-t border-l border-r border-[#CBD9E7] text-[#00458A] font-bold text-xs -mb-[1px]">
+<i class="fa-solid fa-gear text-blue-600"></i>
+<span>Configurações Gerais</span>
+<button class="ml-1 text-slate-400 hover:text-slate-700">
+<i class="fa-solid fa-xmark text-[10px]"></i>
+</button>
+</div>
+</div>
+<!-- Settings Cards Grid -->
+<div class="flex-1 p-3 overflow-y-auto grid grid-cols-2 gap-3 auto-rows-max">
+<!-- CARD 1: Conexão com o Banco de Dados -->
+<section class="bg-white rounded-md border border-[#CBD9E7] p-2.5 flex flex-col justify-between shadow-xs" data-purpose="panel-database">
+<div>
+<div class="flex items-center space-x-2 font-bold text-[#0D3866] text-xs pb-2 mb-2 border-b border-slate-100">
+<i class="fa-solid fa-database text-blue-600 text-sm"></i>
+<span>Conexão com o Banco de Dados</span>
+</div>
+<!-- Fields Form Grid -->
+<div class="space-y-2">
+<!-- Row 1: Tipo de Banco, Servidor, Porta -->
+<div class="grid grid-cols-12 gap-2">
+<div class="col-span-4">
+<label class="block text-[11px] text-slate-600 mb-0.5">Tipo de Banco</label>
+<select class="input-desktop w-full h-[26px] py-0 text-xs">
+<option selected="">PostgreSQL</option>
+<option>MySQL</option>
+<option>SQL Server</option>
+</select>
+</div>
+<div class="col-span-5">
+<label class="block text-[11px] text-slate-600 mb-0.5">Servidor</label>
+<input class="input-desktop w-full h-[26px]" type="text" value="192.168.0.249"/>
+</div>
+<div class="col-span-3">
+<label class="block text-[11px] text-slate-600 mb-0.5">Porta</label>
+<input class="input-desktop w-full h-[26px]" type="text" value="5432"/>
+</div>
+</div>
+<!-- Row 2: Banco de Dados, Usuário, Senha -->
+<div class="grid grid-cols-12 gap-2">
+<div class="col-span-5">
+<label class="block text-[11px] text-slate-600 mb-0.5">Banco de Dados</label>
+<input class="input-desktop w-full h-[26px]" type="text" value="comerium_acesso"/>
+</div>
+<div class="col-span-3">
+<label class="block text-[11px] text-slate-600 mb-0.5">Usuário</label>
+<input class="input-desktop w-full h-[26px]" type="text" value="comerium"/>
+</div>
+<div class="col-span-4">
+<label class="block text-[11px] text-slate-600 mb-0.5">Senha</label>
+<div class="relative">
+<input class="input-desktop w-full h-[26px] pr-6" type="password" value="••••••••"/>
+<i class="fa-regular fa-eye absolute right-2 top-1.5 text-blue-500 cursor-pointer text-xs"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Status & Action -->
+<div class="flex items-center justify-between pt-2.5 mt-2 border-t border-slate-100">
+<div class="flex items-center space-x-1.5 text-emerald-700 font-medium text-[11px]">
+<i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+<span>Conexão testada com sucesso.</span>
+</div>
+<button class="btn-win-subtle px-3 py-1 rounded text-xs text-[#0F355C] font-medium flex items-center space-x-1.5">
+<i class="fa-solid fa-database text-blue-600 text-xs"></i>
+<span>Testar Conexão</span>
+</button>
+</div>
+</section>
+<!-- CARD 2: Licença do Sistema -->
+<section class="bg-white rounded-md border border-[#CBD9E7] p-2.5 flex flex-col justify-between shadow-xs" data-purpose="panel-license">
+<div>
+<div class="flex items-center space-x-2 font-bold text-[#0D3866] text-xs pb-2 mb-2 border-b border-slate-100">
+<i class="fa-solid fa-key text-amber-500 text-sm"></i>
+<span>Licença do Sistema</span>
+</div>
+<div class="flex items-start justify-between">
+<!-- License Fields -->
+<div class="space-y-1.5 flex-1 pr-3">
+<div class="flex items-center">
+<span class="w-28 text-[11px] text-slate-600">Situação</span>
+<div class="flex items-center space-x-1.5 text-emerald-700 font-bold text-xs">
+<i class="fa-solid fa-circle-check text-emerald-600"></i>
+<span>Licença ativa</span>
+</div>
+</div>
+<div class="flex items-center">
+<span class="w-28 text-[11px] text-slate-600">Número da Licença</span>
+<input class="input-desktop flex-1 h-[24px]" readonly="" type="text" value="CMR-2026-000123"/>
+</div>
+<div class="flex items-center">
+<span class="w-28 text-[11px] text-slate-600">Validade</span>
+<input class="input-desktop flex-1 h-[24px]" readonly="" type="text" value="31/12/2027"/>
+</div>
+<div class="flex items-center">
+<span class="w-28 text-[11px] text-slate-600">Módulos Liberados</span>
+<input class="input-desktop flex-1 h-[24px]" readonly="" type="text" value="Controle de Acesso, Portaria, Cadastro, Relatórios"/>
+</div>
+</div>
+<!-- Certificate Icon / Illustration -->
+<div class="w-16 h-16 relative flex items-center justify-center shrink-0 border border-blue-200 bg-blue-50/50 rounded p-1">
+<div class="border border-blue-300 w-full h-full rounded flex flex-col items-center justify-center relative">
+<i class="fa-regular fa-file-lines text-blue-400 text-2xl"></i>
+<i class="fa-solid fa-certificate absolute -bottom-1.5 -right-1 text-amber-500 text-base drop-shadow-xs"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Buttons -->
+<div class="flex items-center justify-end space-x-2 pt-2.5 mt-2 border-t border-slate-100">
+<button class="btn-win-subtle px-3 py-1 rounded text-xs text-[#0F355C] font-medium flex items-center space-x-1.5">
+<i class="fa-solid fa-arrows-rotate text-emerald-600 text-xs"></i>
+<span>Ativar / Atualizar Licença</span>
+</button>
+<button class="btn-win-subtle px-3 py-1 rounded text-xs text-[#0F355C] font-medium flex items-center space-x-1.5">
+<i class="fa-solid fa-circle-info text-blue-500 text-xs"></i>
+<span>Detalhes da Licença</span>
+</button>
+</div>
+</section>
+<!-- CARD 3: Usuários do Sistema -->
+<section class="bg-white rounded-md border border-[#CBD9E7] p-2.5 flex flex-col justify-between shadow-xs" data-purpose="panel-users">
+<div>
+<div class="flex items-center space-x-2 font-bold text-[#0D3866] text-xs">
+<i class="fa-solid fa-users text-blue-600 text-sm"></i>
+<span>Usuários do Sistema</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1">Cadastrar, alterar e gerenciar usuários de acesso.</p>
+</div>
+<div class="flex justify-end pt-2">
+<button class="btn-win-subtle px-3 py-1 rounded text-xs text-[#0F355C] font-medium flex items-center space-x-1.5">
+<i class="fa-solid fa-users text-blue-600 text-xs"></i>
+<span>Gerenciar Usuários</span>
+</button>
+</div>
+</section>
+<!-- CARD 4: Perfis e Permissões -->
+<section class="bg-white rounded-md border border-[#CBD9E7] p-2.5 flex flex-col justify-between shadow-xs" data-purpose="panel-permissions">
+<div>
+<div class="flex items-center space-x-2 font-bold text-[#0D3866] text-xs">
+<i class="fa-solid fa-shield-halved text-blue-600 text-sm"></i>
+<span>Perfis e Permissões</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1">Definir perfis de acesso e permissões por funcionalidade.</p>
+</div>
+<div class="flex justify-end pt-2">
+<button class="btn-win-subtle px-3 py-1 rounded text-xs text-[#0F355C] font-medium flex items-center space-x-1.5">
+<i class="fa-solid fa-shield-halved text-blue-600 text-xs"></i>
+<span>Gerenciar Perfis e Permissões</span>
+</button>
+</div>
+</section>
+<!-- CARD 5: Empresa / Cliente -->
+<section class="bg-white rounded-md border border-[#CBD9E7] p-2.5 flex flex-col justify-between shadow-xs" data-purpose="panel-company">
+<div>
+<div class="flex items-center space-x-2 font-bold text-[#0D3866] text-xs">
+<i class="fa-regular fa-building text-blue-600 text-sm"></i>
+<span>Empresa / Cliente</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1">Dados da empresa, condomínio ou cliente do sistema.</p>
+</div>
+<div class="flex justify-end pt-2">
+<button class="btn-win-subtle px-3 py-1 rounded text-xs text-[#0F355C] font-medium flex items-center space-x-1.5">
+<i class="fa-regular fa-building text-blue-600 text-xs"></i>
+<span>Configurar Empresa / Cliente</span>
+</button>
+</div>
+</section>
+<!-- CARD 6: Backup e Manutenção -->
+<section class="bg-white rounded-md border border-[#CBD9E7] p-2.5 flex flex-col justify-between shadow-xs" data-purpose="panel-backup-maintenance">
+<div>
+<div class="flex items-center space-x-2 font-bold text-[#0D3866] text-xs">
+<i class="fa-solid fa-hard-drive text-slate-700 text-sm"></i>
+<span>Backup e Manutenção</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1">Configurar backup, restauração e rotinas de manutenção.</p>
+</div>
+<div class="flex justify-end space-x-2 pt-2">
+<button class="btn-win-subtle px-3 py-1 rounded text-xs text-[#0F355C] font-medium flex items-center space-x-1.5">
+<i class="fa-solid fa-hard-drive text-emerald-600 text-xs"></i>
+<span>Configurar Backup</span>
+</button>
+<button class="btn-win-subtle px-3 py-1 rounded text-xs text-[#0F355C] font-medium flex items-center space-x-1.5">
+<i class="fa-solid fa-wrench text-amber-600 text-xs"></i>
+<span>Manutenção do Sistema</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- END: WorkspacePanel -->
+</div>
+<!-- END: MainContentArea -->
+<!-- BEGIN: BottomStatusBar -->
+<footer class="h-6 bg-[#E8EEF5] border-t border-[#BACFE2] flex items-center justify-between px-3 text-[11px] text-slate-600 shrink-0" data-purpose="status-bar">
+<!-- Version -->
+<div class="flex items-center font-medium">
+<span class="font-bold text-slate-700 mr-1.5">COMERIUM ACESSO</span>
+<span>v1.0.0</span>
+</div>
+<!-- Active Service States -->
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-1.5">
+<i class="fa-solid fa-database text-slate-500 text-[10px]"></i>
+<i class="fa-solid fa-check text-emerald-600 text-[9px] -ml-1"></i>
+<span class="font-medium text-slate-700">Conectado ao Servidor</span>
+</div>
+<div class="w-px h-3 bg-slate-300"></div>
+<div class="flex items-center space-x-1.5">
+<i class="fa-solid fa-network-wired text-slate-500 text-[10px]"></i>
+<i class="fa-solid fa-check text-emerald-600 text-[9px] -ml-1"></i>
+<span class="font-medium text-slate-700">Agente Local Ativo</span>
+</div>
+</div>
+</footer>
+<!-- END: BottomStatusBar -->
+</body></html>
