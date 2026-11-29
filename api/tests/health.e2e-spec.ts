@@ -8,6 +8,7 @@ import { AppModule } from '../src/app.module';
 import { configureApplication } from '../src/application';
 import { validateEnvironment } from '../src/config/environment';
 import { HealthService } from '../src/health/health.service';
+import { StartupMigrations } from '../src/database/startup-migrations';
 import { DATABASE_ADAPTER } from '../src/database/contracts/database';
 
 // Controller exclusivo de testes; nunca faz parte da API publicada.
@@ -29,6 +30,8 @@ describe('API técnica (HTTP real)', () => {
       controllers: [FailureController],
     })
       // Conectividade real é coberta exclusivamente pela suíte PostgreSQL.
+      .overrideProvider(StartupMigrations)
+      .useValue({ run: jest.fn().mockResolvedValue(undefined) })
       .overrideProvider(DATABASE_ADAPTER)
       .useValue({
         initialize: jest.fn(),
@@ -41,6 +44,7 @@ describe('API técnica (HTTP real)', () => {
         new ConfigService(
           validateEnvironment({
             NODE_ENV: 'test',
+            JWT_SECRET: process.env.JWT_SECRET,
             CORS_ORIGINS: 'https://portal.example.com',
             CORS_CREDENTIALS: 'true',
           }),
@@ -129,7 +133,7 @@ describe('API técnica (HTTP real)', () => {
       .set('Origin', 'https://portal.example.com')
       .set('Access-Control-Request-Method', 'GET')
       .expect(204)
-      .expect('Access-Control-Allow-Methods', 'GET,HEAD,OPTIONS');
+      .expect('Access-Control-Allow-Methods', 'GET,HEAD,OPTIONS,POST,PATCH,DELETE');
   });
 
   it('gera identificadores próprios em vez de confiar no cliente', async () => {
@@ -140,7 +144,7 @@ describe('API técnica (HTTP real)', () => {
   });
 
   it('não publica endpoints de negócio nem escrita', async () => {
-    await request(server).get('/users').expect(404);
+    await request(server).get('/users').expect(401);
     await request(server).post('/health').expect(404);
     await request(server).get('/').expect(404);
   });

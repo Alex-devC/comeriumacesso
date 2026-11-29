@@ -9,6 +9,9 @@ export const requestLoggingMiddleware: RequestHandler = (request, response, next
   const started = performance.now();
   response.locals.requestId = requestId;
   response.setHeader('X-Request-Id', requestId);
+  if (/^\/(auth|users|companies|profiles)(\/|$)/.test(request.path)) {
+    response.setHeader('Cache-Control', 'no-store');
+  }
   response.once('finish', () => {
     // Corpos, URLs, queries, cookies e headers não são registrados.
     logger.log({

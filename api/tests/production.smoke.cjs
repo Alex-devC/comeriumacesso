@@ -1,3 +1,5 @@
+const { randomBytes, randomUUID } = require('node:crypto');
+const { Client } = require('pg');
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const { once } = require('node:events');
@@ -12,6 +14,7 @@ function launch(environment) {
     env: {
       ...process.env,
       NODE_ENV: 'production',
+      JWT_SECRET: randomBytes(48).toString('base64url'),
       HOST: '127.0.0.1',
       CORS_ORIGINS: '',
       CORS_CREDENTIALS: 'false',
@@ -103,14 +106,53 @@ async function readResponse(response) {
   return { headers: Object.fromEntries(response.headers), body: await response.json() };
 }
 
+async function isolatedDatabase() {
+  assert(
+    process.env.DB_NAME?.endsWith('_test') && process.env.DB_NAME !== 'comerium_acesso',
+    'DB_NAME de teste explícito obrigatório.',
+  );
+  const credentials = Object.fromEntries(
+    ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_SSL']
+      .filter((k) => process.env[k] !== undefined)
+      .map((k) => [k, process.env[k]]),
+  );
+  const client = new Client({
+    host: credentials.DB_HOST ?? 'localhost',
+    port: Number(credentials.DB_PORT ?? 5432),
+    database: credentials.DB_NAME,
+    user: credentials.DB_USER ?? 'postgres',
+    password: credentials.DB_PASSWORD ?? '',
+    ssl: credentials.DB_SSL === 'true' ? { rejectUnauthorized: true } : false,
+  });
+  const schema = `test_${randomUUID().replaceAll('-', '')}`;
+  await client.connect();
+  await client.query(`create schema "${schema}"`);
+  return {
+    credentials,
+    environment: {
+      ...credentials,
+      PGOPTIONS: `-c search_path=${schema}`,
+      DB_CONNECTION_TIMEOUT_MS: '5000',
+    },
+    close: async () => {
+      try {
+        await client.query(`drop schema "${schema}" cascade`);
+      } finally {
+        await client.end();
+      }
+    },
+  };
+}
+
 test(
   'build de produção serve os endpoints e escreve JSON sem dados sensíveis',
   { timeout: 15000 },
   async () => {
     const port = await availablePort();
+    const database = await isolatedDatabase();
     const { child, output } = launch({
+      ...database.environment,
       PORT: String(port),
-      DB_PORT: String(await availablePort()),
     });
     try {
       const base = `http://127.0.0.1:${port}`;
@@ -142,6 +184,7 @@ test(
       ]);
     } finally {
       await stop(child);
+      await database.close();
     }
   },
 );
@@ -155,16 +198,10 @@ test(
       process.env.DB_NAME?.endsWith('_test') && process.env.DB_NAME !== 'comerium_acesso',
       'Defina DB_NAME explicitamente para um banco existente terminado em _test; disponibilize comerium_acesso_test se necessário.',
     );
-    const credentials = {
-      DB_HOST: process.env.DB_HOST ?? 'localhost',
-      DB_PORT: process.env.DB_PORT ?? '5432',
-      DB_NAME: process.env.DB_NAME,
-      DB_USER: process.env.DB_USER ?? 'postgres',
-      DB_PASSWORD: process.env.DB_PASSWORD ?? '',
-      DB_SSL: process.env.DB_SSL ?? 'false',
-    };
+    const database = await isolatedDatabase();
+    const credentials = database.credentials;
     const port = await availablePort();
-    const { child, output } = launch({ ...credentials, PORT: String(port) });
+    const { child, output } = launch({ ...database.environment, PORT: String(port) });
     try {
       const base = `http://127.0.0.1:${port}`;
       const live = await waitForHealth(child, base);
@@ -177,6 +214,7 @@ test(
       assert.deepEqual(diagnostic.body, { status: 'ready' });
     } finally {
       await stop(child);
+      await database.close();
     }
   },
 );
@@ -200,31 +238,20 @@ test('produção recusa ambiente inválido sem revelar o valor', { timeout: 1000
   }
 });
 
-test(
-  'produção mantém diagnóstico HTTP quando o banco está indisponível',
-  { timeout: 15000 },
-  async () => {
-    const port = await availablePort();
-    const { child, output } = launch({
-      PORT: String(port),
-      DB_PORT: String(await availablePort()),
-    });
-    try {
-      const base = `http://127.0.0.1:${port}`;
-      const live = await waitForHealth(child, base);
-      assert.equal(live.status, 200);
-      const ready = await fetch(`${base}/health/ready`, { signal: AbortSignal.timeout(2000) });
-      assert.equal(ready.status, 503);
-      const diagnostic = await readResponse(ready);
-      assert.equal(diagnostic.body.statusCode, 503);
-      assert.equal(
-        diagnostic.body.message,
-        'Aplicação não está pronta: banco de dados indisponível.',
-      );
-      await delay(50);
-      assertNoSensitiveData(output, [await readResponse(live), diagnostic]);
-    } finally {
-      await stop(child);
-    }
-  },
-);
+test('produção recusa startup sem banco e não abre a porta HTTP', { timeout: 15000 }, async () => {
+  const port = await availablePort();
+  const { child, output } = launch({
+    PORT: String(port),
+    DB_PORT: String(await availablePort()),
+  });
+  try {
+    const base = `http://127.0.0.1:${port}`;
+    const [code] = await once(child, 'exit');
+    assert.equal(code, 1);
+    await assert.rejects(fetch(`${base}/health/ready`, { signal: AbortSignal.timeout(500) }));
+    assert(output.stdout.concat(output.stderr).includes('startup_failed'));
+    assertNoSensitiveData(output, []);
+  } finally {
+    await stop(child);
+  }
+});

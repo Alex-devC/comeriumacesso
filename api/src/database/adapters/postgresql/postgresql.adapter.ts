@@ -3,6 +3,7 @@ import { Kysely, PostgresDialect, type Transaction } from 'kysely';
 import { Client, Pool } from 'pg';
 import type { DatabaseAdapter, DatabaseSchema } from '../../contracts/database';
 import type { PostgreSQLConfiguration } from './postgresql.config';
+import { ensurePostgresqlDatabase } from './postgresql.bootstrap';
 
 type ConnectionCallback = ((error: Error) => void) | ((error: null, client: Client) => void);
 
@@ -39,6 +40,10 @@ export class PostgreSQLAdapter<Schema = DatabaseSchema> implements DatabaseAdapt
   private lastAvailable?: boolean;
 
   constructor(private readonly configuration: PostgreSQLConfiguration) {}
+
+  ensureDatabase(): Promise<void> {
+    return ensurePostgresqlDatabase(this.configuration);
+  }
 
   get isInitialized(): boolean {
     return this.persistence !== undefined && !this.closed;

@@ -1,9 +1,11 @@
 import type { Kysely, Transaction } from 'kysely';
+import type { PolicySchema } from '../../profiles/model';
+import type { AccessSchema } from '../../access/model';
 
 export type DatabaseProvider = 'postgresql' | 'mysql' | 'sqlserver';
 
 // As próximas etapas acrescentarão somente tabelas efetivamente especificadas.
-export type DatabaseSchema = Record<never, never>;
+export type DatabaseSchema = AccessSchema & PolicySchema;
 
 export interface ConnectionConfiguration<Provider extends DatabaseProvider> {
   readonly provider: Provider;
@@ -22,6 +24,7 @@ export interface DatabaseAvailability {
 
 // Apenas recursos comuns do Kysely; opções como isolamento e tipos são do adaptador.
 export interface DatabaseAdapter<Schema> extends DatabaseAvailability {
+  ensureDatabase?(): Promise<void>;
   initialize(): Promise<void>;
   close(): Promise<void>;
   getPersistence(): Kysely<Schema>;

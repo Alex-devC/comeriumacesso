@@ -1,8 +1,11 @@
 import { environmentFiles, validateEnvironment } from './environment';
+const secret = process.env.JWT_SECRET!;
+const validate = (input: Record<string, unknown>) =>
+  validateEnvironment({ JWT_SECRET: secret, ...input });
 
 describe('Configuração do ambiente', () => {
   it('aplica padrões locais seguros sem depender de banco', () => {
-    expect(validateEnvironment({})).toEqual({
+    expect(validate({})).toEqual({
       NODE_ENV: 'development',
       HOST: '127.0.0.1',
       PORT: 3000,
@@ -15,16 +18,24 @@ describe('Configuração do ambiente', () => {
       DB_NAME: 'comerium_acesso',
       DB_USER: 'postgres',
       DB_PASSWORD: '',
+      DB_ADMIN_DATABASE: 'postgres',
       DB_POOL_MIN: 1,
       DB_POOL_MAX: 10,
       DB_CONNECTION_TIMEOUT_MS: 5000,
       DB_SSL: false,
+      JWT_SECRET: secret,
+      JWT_TTL_SECONDS: 900,
+      JWT_ISSUER: 'comerium-acesso',
+      JWT_AUDIENCE: 'comerium-acesso-api',
+      AUTH_LOGIN_MAX_ATTEMPTS: 5,
+      AUTH_LOGIN_IP_MAX_ATTEMPTS: 25,
+      AUTH_LOGIN_WINDOW_SECONDS: 300,
     });
   });
 
   it('converte valores válidos e aceita IPv6', () => {
     expect(
-      validateEnvironment({
+      validate({
         NODE_ENV: 'production',
         HOST: '::1',
         PORT: '8080',
@@ -61,6 +72,11 @@ describe('Configuração do ambiente', () => {
     ['DATABASE_PROVIDER', 'sqlite'],
     ['DB_HOST', ''],
     ['DB_NAME', ''],
+    ['DB_NAME', 'unsafe;drop database x'],
+    ['DB_NAME', 'x'.repeat(64)],
+    ['DB_ADMIN_DATABASE', 'unsafe"name'],
+    ['AUTH_LOGIN_IP_MAX_ATTEMPTS', '4'],
+    ['DB_ADMIN_USER', 'without-password'],
     ['DB_USER', ''],
     ['DB_PORT', '0'],
     ['DB_PORT', '65536'],
@@ -72,25 +88,25 @@ describe('Configuração do ambiente', () => {
     ['DB_CONNECTION_TIMEOUT_MS', '120001'],
     ['DB_SSL', 'yes'],
   ])('rejeita %s=%s', (key, value) => {
-    expect(() => validateEnvironment({ [key]: value })).toThrow(key);
+    expect(() => validate({ [key]: value })).toThrow(key);
   });
 
   it('exige origem explícita ao habilitar credenciais CORS', () => {
-    expect(() => validateEnvironment({ CORS_CREDENTIALS: 'true' })).toThrow('CORS_CREDENTIALS');
+    expect(() => validate({ CORS_CREDENTIALS: 'true' })).toThrow('CORS_CREDENTIALS');
   });
 
   it('recusa limites invertidos do pool e provedores não implementados', () => {
     expect(() =>
-      validateEnvironment({ DB_POOL_MIN: '11', DB_POOL_MAX: '10', DB_PASSWORD: 'PRIVATE' }),
+      validate({ DB_POOL_MIN: '11', DB_POOL_MAX: '10', DB_PASSWORD: 'PRIVATE' }),
     ).toThrow('DB_POOL_MIN');
-    expect(() => validateEnvironment({ DATABASE_PROVIDER: 'PRIVATE' })).toThrow(
+    expect(() => validate({ DATABASE_PROVIDER: 'PRIVATE' })).toThrow(
       'Provedor não implementado; utilize postgresql.',
     );
   });
 
   it('não revela valores inválidos na mensagem de falha', () => {
     try {
-      validateEnvironment({ HOST: 'private-password@host', PORT: 'secret-port' });
+      validate({ HOST: 'private-password@host', PORT: 'secret-port' });
       throw new Error('A configuração deveria ter sido recusada.');
     } catch (error: unknown) {
       expect(error).toBeInstanceOf(Error);

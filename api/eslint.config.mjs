@@ -3,7 +3,9 @@ import prettier from 'eslint-config-prettier';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'coverage/**', 'node_modules/**', '.npm-cache/**', 'logs/**'] },
+  {
+    ignores: ['dist/**', 'coverage/**', 'node_modules/**', '.npm-cache/**', '.cache/**', 'logs/**'],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked.map((config) => ({
     ...config,
@@ -17,7 +19,7 @@ export default tseslint.config(
     rules: { '@typescript-eslint/no-floating-promises': 'error' },
   },
   {
-    files: ['**/*.cjs'],
+    files: ['**/*.cjs', 'migrations/**/*.js'],
     languageOptions: {
       sourceType: 'commonjs',
       globals: {

@@ -7,6 +7,9 @@ export interface PostgreSQLConfiguration extends ConnectionConfiguration<'postgr
   readonly poolMax: number;
   readonly connectionTimeoutMs: number;
   readonly ssl: boolean;
+  readonly adminDatabase?: string;
+  readonly adminUser?: string;
+  readonly adminPassword?: string;
 }
 
 export type DatabaseEnvironment = Pick<
@@ -26,6 +29,9 @@ export function postgresqlConfiguration(environment: DatabaseEnvironment): Postg
     poolMax: environment.DB_POOL_MAX,
     connectionTimeoutMs: environment.DB_CONNECTION_TIMEOUT_MS,
     ssl: environment.DB_SSL,
+    adminDatabase: environment.DB_ADMIN_DATABASE,
+    adminUser: environment.DB_ADMIN_USER,
+    adminPassword: environment.DB_ADMIN_PASSWORD,
   };
 }
 
@@ -39,6 +45,9 @@ export function configuredPostgresql(
     DB_NAME: config.get('DB_NAME', { infer: true }),
     DB_USER: config.get('DB_USER', { infer: true }),
     DB_PASSWORD: config.get('DB_PASSWORD', { infer: true }),
+    DB_ADMIN_DATABASE: config.get('DB_ADMIN_DATABASE', { infer: true }),
+    DB_ADMIN_USER: config.get('DB_ADMIN_USER', { infer: true }),
+    DB_ADMIN_PASSWORD: config.get('DB_ADMIN_PASSWORD', { infer: true }),
     DB_POOL_MIN: config.get('DB_POOL_MIN', { infer: true }),
     DB_POOL_MAX: config.get('DB_POOL_MAX', { infer: true }),
     DB_CONNECTION_TIMEOUT_MS: config.get('DB_CONNECTION_TIMEOUT_MS', { infer: true }),

@@ -19,6 +19,7 @@ import {
   type PostgreSQLConfiguration,
 } from '../src/database/adapters/postgresql/postgresql.config';
 import { PostgreSQLMigrations } from '../src/database/adapters/postgresql/postgresql.migrations';
+import { StartupMigrations } from '../src/database/startup-migrations';
 import { DATABASE_ADAPTER } from '../src/database/contracts/database';
 
 type ProbeDatabase = { probe_record: { id: number } };
@@ -254,13 +255,29 @@ describe('PostgreSQL real — banco isolado', () => {
     const module = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(ConfigService)
       .useValue(new ConfigService(validateEnvironment({ ...process.env, NODE_ENV: 'test' })))
+      .overrideProvider(StartupMigrations)
+      .useValue({
+        run: async () => {
+          if (!(await database.isAvailable())) throw new Error('Banco indisponivel.');
+          return new PostgreSQLMigrations(
+            { getPersistence: () => database.getPersistence().withSchema(schema) },
+            undefined,
+            schema,
+          ).execute('up', 'test');
+        },
+      })
       .overrideProvider(DATABASE_ADAPTER)
       .useValue(database)
       .compile();
     const app = module.createNestApplication({ logger: false });
     configureApplication(app);
-    await app.init();
-    return app;
+    try {
+      await app.init();
+      return app;
+    } catch (e) {
+      await app.close();
+      throw e;
+    }
   }
 
   it('health disponível, perda de conexão e recuperação com o mesmo pool, liberando recursos no close', async () => {
@@ -318,20 +335,9 @@ describe('PostgreSQL real — banco isolado', () => {
     expect(() => database.getPersistence()).toThrow('Persistência não inicializada');
   });
 
-  it('inicia HTTP mesmo sem banco e retorna 503 seguro apenas na prontidão', async () => {
-    const app = await application({ database: `missing_${randomUUID().replaceAll('-', '')}` });
-    try {
-      const server = app.getHttpServer() as Server;
-      await request(server).get('/health').expect(200).expect({ status: 'ok' });
-      const response = await request(server).get('/health/ready').expect(503);
-      expect(response.body).toMatchObject({
-        statusCode: 503,
-        message: 'Aplicação não está pronta: banco de dados indisponível.',
-        requestId: response.headers['x-request-id'],
-      });
-      expect(JSON.stringify(response.body)).not.toMatch(/missing_|postgres|password|stack|5432/);
-    } finally {
-      await app.close();
-    }
+  it('recusa inicializacao com servidor indisponível e nao disponibiliza HTTP', async () => {
+    await expect(
+      application({ host: '127.0.0.1', port: 1, connectionTimeoutMs: 200 }),
+    ).rejects.toThrow('Startup interrompido');
   });
 });

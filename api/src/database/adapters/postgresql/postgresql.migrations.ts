@@ -24,7 +24,7 @@ export class PostgreSQLMigrations {
   private readonly migrator: Migrator;
 
   constructor(
-    adapter: PostgreSQLAdapter<DatabaseSchema>,
+    adapter: Pick<PostgreSQLAdapter<DatabaseSchema>, 'getPersistence'>,
     folder = path.resolve(__dirname, '../../../../migrations/postgresql'),
     migrationTableSchema?: string,
   ) {

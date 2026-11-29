@@ -1,0 +1,32 @@
+import type { AccessRepository } from '../src/access/access.repository';
+export function repositoryStub(overrides: Partial<AccessRepository> = {}): AccessRepository {
+  return {
+    setPlatformAdmin: jest.fn(),
+    hasValidAccess: jest.fn().mockResolvedValue(true),
+    hasPlatformAdmin: jest.fn(),
+    userCompanyIds: jest.fn(),
+    provisionInitial: jest.fn(),
+    changePassword: jest.fn(),
+    userByUsername: jest.fn(),
+    user: jest.fn(),
+    createUser: jest.fn(),
+    updateUser: jest.fn(),
+    users: jest.fn(),
+    company: jest.fn(),
+    companies: jest.fn(),
+    createCompany: jest.fn(),
+    updateCompany: jest.fn(),
+    unit: jest.fn(),
+    units: jest.fn(),
+    createUnit: jest.fn(),
+    updateUnit: jest.fn(),
+    membership: jest.fn(),
+    unitLinked: jest.fn(),
+    linkCompany: jest.fn(),
+    linkUnit: jest.fn(),
+    startSession: jest.fn(),
+    session: jest.fn(),
+    revokeSession: jest.fn(),
+    ...overrides,
+  };
+}

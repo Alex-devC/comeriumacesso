@@ -13,8 +13,9 @@ export function configureApplication(app: INestApplication): void {
   app.enableCors({
     origin: origins.length > 0 ? origins : false,
     credentials: config.get('CORS_CREDENTIALS', { infer: true }),
-    methods: ['GET', 'HEAD', 'OPTIONS'],
-    exposedHeaders: ['X-Request-Id'],
+    methods: ['GET', 'HEAD', 'OPTIONS', 'POST', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Company-Id', 'X-Unit-Id'],
+    exposedHeaders: ['X-Request-Id', 'Retry-After'],
   });
   app.enableShutdownHooks();
 }

@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { createApplication } from './application';
 import { createLogger } from './common/logging';
 import type { Environment } from './config/environment';
+import { DatabaseBootstrapError } from './database/adapters/postgresql/postgresql.bootstrap';
 
 async function bootstrap(): Promise<void> {
   const app = await createApplication();
@@ -22,7 +23,8 @@ void bootstrap().catch((error: unknown) => {
     message:
       'Não foi possível iniciar a API. Verifique o ambiente e a disponibilidade do endereço/porta.',
     reason:
-      error instanceof Error && error.message.startsWith('Variáveis de ambiente inválidas:')
+      error instanceof DatabaseBootstrapError ||
+      (error instanceof Error && error.message.startsWith('Variáveis de ambiente inválidas:'))
         ? error.message
         : 'Falha na inicialização.',
   });

@@ -24,13 +24,19 @@
     "test:postgresql": "cross-env NODE_ENV=test jest --config jest.postgresql.config.cjs --runInBand",
     "db:migrate": "node --require ts-node/register src/database/migrate.ts up",
     "db:migrate:status": "node --require ts-node/register src/database/migrate.ts status",
-    "db:migrate:down": "node --require ts-node/register src/database/migrate.ts down"
+    "db:migrate:down": "node --require ts-node/register src/database/migrate.ts down",
+    "user:provision": "node --require ts-node/register src/access/provision.ts",
+    "user:provision:interactive": "powershell -NoProfile -File scripts/provision.ps1",
+    "test:postgresql:local": "node scripts/test-isolated.cjs",
+    "test:smoke:local": "npm run build && node scripts/test-isolated.cjs smoke"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",
     "@nestjs/config": "^4.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
+    "argon2": "0.45.2",
+    "jsonwebtoken": "9.0.3",
     "kysely": "^0.28.20",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
@@ -48,6 +54,7 @@
     "@nestjs/testing": "^11.0.0",
     "@types/express": "^5.0.0",
     "@types/jest": "^30.0.0",
+    "@types/jsonwebtoken": "9.0.10",
     "@types/node": "^24.0.0",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^6.0.3",
